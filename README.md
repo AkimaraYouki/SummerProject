@@ -1,4 +1,4 @@
-# Open Duck Mini V2 on Isaac Lab
+# KIT-duck — Open Duck Mini V2 on Isaac Lab
 
 A port of the Open Duck Mini V2 stack to **Isaac Lab** (PyTorch + PhysX) instead of
 MJX/Brax. It pulls together what lives in three separate upstream repos:
@@ -17,8 +17,24 @@ is tidy, some of it isn't.
                            (imitation target)
 ```
 
-The robot is a 2.74 kg biped with 14 Dynamixel XM430-W350 servos, driven by a Jetson
-Orin Nano over a single U2D2 bus.
+The robot is a 2.89 kg biped (measured; the CAD says 2.74 kg) with 14 Dynamixel
+XM430-W350 servos, driven by a Jetson Orin Nano over a single U2D2 bus.
+
+<p align="center">
+  <img src="docs/media/walk_lab.gif" height="400" alt="KIT-duck walking across the lab floor, 3x speed" />
+  <img src="docs/media/walk_front.gif" height="400" alt="KIT-duck walking toward the camera, 1.5x speed" />
+  <img src="docs/media/robot_photo.jpg" height="400" alt="The finished robot on a desk" />
+</p>
+<p align="center"><sub>Lab floor (3× speed) · walking toward the camera (1.5× speed) · the finished robot</sub></p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/media/cad_final.png" height="220" alt="Final CAD assembly" /><br><sub>Final design</sub></td>
+    <td align="center"><img src="docs/media/cad_exploded.png" height="220" alt="Exploded view of the CAD assembly" /><br><sub>Exploded view</sub></td>
+    <td align="center"><img src="docs/media/cad_early.png" height="220" alt="Earlier CAD design" /><br><sub>Earlier design</sub></td>
+    <td align="center"><img src="docs/media/build_photo.jpg" height="220" alt="Wiring inside the torso during assembly" /><br><sub>Wiring during assembly</sub></td>
+  </tr>
+</table>
 
 ## Where this is at (August 2026)
 
