@@ -36,6 +36,18 @@ XM430-W350 servos, driven by a Jetson Orin Nano over a single U2D2 bus.
   </tr>
 </table>
 
+## Award
+
+This work received the Encouragement Award at the 11th Precision Engineering Creativity
+Competition of the Korean Society for Precision Engineering (KSPE), held in Changwon on
+4 December 2026 (team AIAS, Kumoh National Institute of Technology). The final slides,
+talk script and expected Q&A are in
+[docs/presentations/2026-12_KSPE_본선](docs/presentations/2026-12_KSPE_%EB%B3%B8%EC%84%A0/).
+
+<p align="center">
+  <img src="docs/media/kspe2026_award.jpg" width="420" alt="Receiving the Encouragement Award at the 11th KSPE Precision Engineering Creativity Competition" />
+</p>
+
 ## Where this is at (August 2026)
 
 It walks. Has done since 2026-08-13, when it turned out that the thing making it fall
