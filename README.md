@@ -44,9 +44,12 @@ Competition of the Korean Society for Precision Engineering (KSPE), held in Chan
 talk script and expected Q&A are in
 [docs/presentations/2026-12_KSPE_본선](docs/presentations/2026-12_KSPE_%EB%B3%B8%EC%84%A0/).
 
+<details>
+<summary>Award photo</summary>
 <p align="center">
-  <img src="docs/media/kspe2026_award.jpg" width="420" alt="Receiving the Encouragement Award at the 11th KSPE Precision Engineering Creativity Competition" />
+  <img src="docs/media/kspe2026_award.jpg" width="320" alt="Receiving the Encouragement Award at the 11th KSPE Precision Engineering Creativity Competition" />
 </p>
+</details>
 
 ## Where this is at (August 2026)
 
