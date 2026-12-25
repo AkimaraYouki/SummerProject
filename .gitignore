@@ -2,6 +2,7 @@
 robot/usd/
 # URDF->USD 변환 산출물. 소스(URDF·STL)만 버전 관리한다.
 big_foot/usd/
+robot_color/usd/
 outputs/
 logs/
 checkpoints/

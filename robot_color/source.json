@@ -1,0 +1,7 @@
+{
+  "archive": "export (17).zip",
+  "sha256": "b50c89b446c83ff224e59844ed809193ca1ba6a909331364ff5fc58274516633",
+  "role": "original export kept intact; default play uses mass-corrected copy",
+  "training_physics": "existing matched friction training retains its 2.894 kg model",
+  "default_play_urdf": "robot_m2894.urdf"
+}

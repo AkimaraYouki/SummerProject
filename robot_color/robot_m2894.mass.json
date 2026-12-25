@@ -1,0 +1,9 @@
+{
+  "source": "robot.urdf",
+  "source_sha256": "bb0f37dc7e3adc990958ea93e12c9cd04820f504f3881856b4cdd813e8ce6fb9",
+  "cad_mass_kg": 2.751792005,
+  "total_mass_kg": 2.894,
+  "added_trunk_mass_kg": 0.14220799500000014,
+  "assumption": "all residual mass at CAD trunk CoM; inertia scaled by trunk mass ratio",
+  "measured_mass_source": "existing 2026-09-16 project record; not reweighed today"
+}

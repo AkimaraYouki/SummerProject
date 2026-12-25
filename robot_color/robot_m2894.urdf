@@ -1,0 +1,4982 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="for_color">
+  
+  <link name="trunk_assembly">
+    <inertial>
+      <origin xyz="-0.0645098 0.00194551 0.0428563" rpy="0 0 0" />
+      <mass value="1.295167995" />
+      <inertia ixx="0.00292918076693" ixy="3.7347852351e-05" ixz="-0.000365747686237" iyy="0.00513140221499" iyz="1.87793517898e-05" izz="0.00438015624954" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_top_left.stl" />
+      </geometry>
+      <material name="body_top_left_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_top_left.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0911872 3.9e-11 0.0335283" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/batt.stl" />
+      </geometry>
+      <material name="batt_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0911872 3.9e-11 0.0335283" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/batt.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/body_front.stl" />
+      </geometry>
+      <material name="body_front_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/body_front.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.132522 0.015 0.103486" rpy="0 -0.291457 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_1.stl" />
+      </geometry>
+      <material name="part_1_material">
+        <color rgba="0.901961 0.901961 0.901961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.132522 0.015 0.103486" rpy="0 -0.291457 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_1.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.124187 -0.021 0.0132674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+      <material name="part_1_2_material">
+        <color rgba="0.941176 0.87451 0.678431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.124187 -0.021 0.0132674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/body_bottom.stl" />
+      </geometry>
+      <material name="body_bottom_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/body_bottom.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.131051 -0.015 0.0985503" rpy="0.291457 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/extrude___annular_rings.stl" />
+      </geometry>
+      <material name="extrude___annular_rings_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.131051 -0.015 0.0985503" rpy="0.291457 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/extrude___annular_rings.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.124187 0.021 0.0612674" rpy="-3.14159 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+      <material name="part_1_3_material">
+        <color rgba="0.941176 0.87451 0.678431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.124187 0.021 0.0612674" rpy="-3.14159 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.124187 -0.021 0.0612674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+      <material name="part_1_4_material">
+        <color rgba="0.941176 0.87451 0.678431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.124187 -0.021 0.0612674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_27.stl" />
+      </geometry>
+      <material name="part_27_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_27.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_top_right.stl" />
+      </geometry>
+      <material name="body_top_right_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_top_right.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.124187 0.021 0.0132674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+      <material name="part_1_5_material">
+        <color rgba="0.941176 0.87451 0.678431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.124187 0.021 0.0132674" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_middle.stl" />
+      </geometry>
+      <material name="body_middle_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_middle.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_tail.stl" />
+      </geometry>
+      <material name="body_tail_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/body_tail.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.137006 0.0854685 0.219913" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/jst_b4b_eh_a_prt_1_3.stl" />
+      </geometry>
+      <material name="jst_b4b_eh_a_prt_1_3_material">
+        <color rgba="0.32549 0.529412 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.137006 0.0854685 0.219913" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/jst_b4b_eh_a_prt_1_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0473726 0.0145062 0.0635424" rpy="-0 -0 -0.945255" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_material">
+        <color rgba="0.6 0.580392 0.529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0473726 0.0145062 0.0635424" rpy="-0 -0 -0.945255" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/trunk_bottom.stl" />
+      </geometry>
+      <material name="trunk_bottom_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/trunk_bottom.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.03838 0 0.0909424" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/bno055.stl" />
+      </geometry>
+      <material name="bno055_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.03838 0 0.0909424" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/bno055.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0.07 0.0635424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_2_material">
+        <color rgba="0.6 0.580392 0.529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0.07 0.0635424" rpy="-0 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/trunk_top.stl" />
+      </geometry>
+      <material name="trunk_top_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.019 -0 0.0660424" rpy="-0 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/trunk_top.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.06411 -0.00964 -0.00905762" rpy="0 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/module_board_me.stl" />
+      </geometry>
+      <material name="module_board_me_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.06411 -0.00964 -0.00905762" rpy="0 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/module_board_me.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0654424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0654424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.007 -0.035 0.0664424" rpy="-3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.007 -0.035 0.0664424" rpy="-3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 -0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0654424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0654424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_2_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.007 0.035 0.0664424" rpy="3.14159 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.007 0.035 0.0664424" rpy="3.14159 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="-3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_2_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.031 0.035 0.0664424" rpy="-3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0.001 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0.001 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_3_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 0 0.103152" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 0 0.103152" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_3_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0009 -0 0.0791524" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="trunk">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="trunk_frame" type="fixed">
+    <origin xyz="-0.024 -0 0.0893424" rpy="-0 -0 -0" />
+    <parent link="trunk_assembly" />
+    <child link="trunk" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  <link name="imu">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="imu_frame" type="fixed">
+    <origin xyz="-0.038493 0 0.0896424" rpy="-0 -0 0" />
+    <parent link="trunk_assembly" />
+    <child link="imu" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  <link name="hip_roll_assembly">
+    <inertial>
+      <origin xyz="-0.000681614 -0.000101097 0.0336873" rpy="0 0 0" />
+      <mass value="0.100996" />
+      <inertia ixx="3.23659e-05" ixy="-6.13e-10" ixz="2.26118e-07" iyy="3.50106e-05" iyz="2.2512e-08" izz="1.7269e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0 0.03489 -0.019075" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_bottom.stl" />
+      </geometry>
+      <material name="l_roll_motor_bottom_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.03489 -0.019075" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_bottom.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.035 -0.01905" rpy="3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_top.stl" />
+      </geometry>
+      <material name="l_roll_motor_top_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.035 -0.01905" rpy="3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_top.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.001 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.001 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_4_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.05799" rpy="-1.5708 -2.2e-10 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.05799" rpy="-1.5708 -2.2e-10 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.00011 0.03399" rpy="1.5708 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 2.2e-10 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_4_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 2.2e-10 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_roll_to_pitch_assembly">
+    <inertial>
+      <origin xyz="0.0516121 0.000186598 -0.021323" rpy="0 0 0" />
+      <mass value="0.106996" />
+      <inertia ixx="3.17436e-05" ixy="-2.6752e-08" ixz="1.12134e-06" iyy="4.79857e-05" iyz="-2.09013e-07" izz="3.17481e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.035 0.065 -0.019625" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/left_roll_to_pitch.stl" />
+      </geometry>
+      <material name="left_roll_to_pitch_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.035 0.065 -0.019625" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/left_roll_to_pitch.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0555 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0555 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_5_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_5_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_5_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_5_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_5_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.047685" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.047685" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_5_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_5_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0565 -1.2e-11 -0.023685" rpy="-1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="knee_and_ankle_assembly">
+    <inertial>
+      <origin xyz="-1.87036e-07 0.0601954 -0.0183304" rpy="0 0 0" />
+      <mass value="0.102496" />
+      <inertia ixx="5.3125e-05" ixy="5.07e-10" ixz="-1.3e-11" iyy="1.96596e-05" iyz="-6.56172e-07" izz="4.68748e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.0716" rpy="-1.5708 -0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.0716" rpy="-1.5708 -0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.0717" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.0717" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 -0.14365 -0.1097" rpy="1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 -0.14365 -0.1097" rpy="1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.018" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.018" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_6_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.09065 -0.019" rpy="-0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.09065 -0.019" rpy="-0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_6_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_6_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-1e-12 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="knee_and_ankle_assembly_2">
+    <inertial>
+      <origin xyz="-1.87036e-07 0.0601954 -0.0183304" rpy="0 0 0" />
+      <mass value="0.102496" />
+      <inertia ixx="5.3125e-05" ixy="5.07e-10" ixz="-1.3e-11" iyy="1.96596e-05" iyz="-6.56172e-07" izz="4.68748e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.0716" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.0716" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.0717" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_3_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.0717" rpy="-1.5708 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 -0.14365 -0.1097" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_4_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 -0.14365 -0.1097" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.018" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.018" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_7_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_7_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_7_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_7_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_7_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.09065 -0.019" rpy="0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.09065 -0.019" rpy="0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_7_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_7_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.06665 -0.019" rpy="-0 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="foot_assembly">
+    <inertial>
+      <origin xyz="0.0106462 0.0244212 -0.0187472" rpy="0 0 0" />
+      <mass value="0.0799077" />
+      <inertia ixx="2.36855e-05" ixy="-1.20575e-06" ixz="5.4156e-08" iyy="8.60059e-05" iyz="3.5916e-07" izz="7.59976e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="0.01606 -0.2223 -0.10905" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/l_foot_side.stl" />
+      </geometry>
+      <material name="l_foot_side_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 -0.2223 -0.10905" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/l_foot_side.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01656 -0.2228 -0.10955" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_tpu.stl" />
+      </geometry>
+      <material name="foot_bottom_tpu_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01656 -0.2228 -0.10955" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_tpu.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01656 -0.2228 -0.10955" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_pla.stl" />
+      </geometry>
+      <material name="foot_bottom_pla_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01656 -0.2228 -0.10955" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_pla.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 -0.2223 -0.10905" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_top.stl" />
+      </geometry>
+      <material name="foot_top_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 -0.2223 -0.10905" rpy="1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_top.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0157118 0.0163789 -0.01435" rpy="-0 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+      <material name="ss_10_actuator__none_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0157118 0.0163789 -0.01435" rpy="-0 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0342975 0.0163675 -0.02375" rpy="0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+      <material name="ss_10_actuator__none_2_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0342975 0.0163675 -0.02375" rpy="0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="left_foot">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="left_foot_frame" type="fixed">
+    <origin xyz="0.0005 0.036225 -0.01955" rpy="1.5708 0 -0" />
+    <parent link="foot_assembly" />
+    <child link="left_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  <joint name="left_ankle" type="revolute">
+    <origin xyz="-0 0.07865 1.537e-09" rpy="-0 0 -0" />
+    <parent link="knee_and_ankle_assembly_2" />
+    <child link="foot_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-1.5708" upper="1.5708" />
+  </joint>
+  
+  <joint name="left_knee" type="revolute">
+    <origin xyz="-0 0.07865 1.537e-09" rpy="0 0 -0" />
+    <parent link="knee_and_ankle_assembly" />
+    <child link="knee_and_ankle_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-2.0944" upper="2.0944" />
+  </joint>
+  
+  <joint name="left_hip_pitch" type="revolute">
+    <origin xyz="0.0755 -1.7e-11 -0.035685" rpy="3.14159 -1.5708 0" />
+    <parent link="left_roll_to_pitch_assembly" />
+    <child link="knee_and_ankle_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.523599" upper="1.22173" />
+  </joint>
+  
+  <joint name="left_hip_roll" type="revolute">
+    <origin xyz="0.019 -0.00011 0.04599" rpy="-1.5708 2.2e-10 -1.5708" />
+    <parent link="hip_roll_assembly" />
+    <child link="left_roll_to_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.436332" upper="0.436332" />
+  </joint>
+  
+  <joint name="left_hip_yaw" type="revolute">
+    <origin xyz="-0.019 0.035 0.0474424" rpy="-3.14159 0 0" />
+    <parent link="trunk_assembly" />
+    <child link="hip_roll_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.523599" upper="0.523599" />
+  </joint>
+  
+  <link name="neck_pitch_assembly">
+    <inertial>
+      <origin xyz="-2.01816e-07 0.0512025 0.0197247" rpy="0 0 0" />
+      <mass value="0.0949947" />
+      <inertia ixx="3.75127e-05" ixy="4.37e-10" ixz="-1.4e-11" iyy="1.85655e-05" iyz="-3.97855e-07" izz="3.12707e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.02 -0.02511 0.019" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/neck_left_sheet.stl" />
+      </geometry>
+      <material name="neck_left_sheet_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.02 -0.02511 0.019" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/neck_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.02 -0.02511 0.019" rpy="-1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/neck_right_sheet.stl" />
+      </geometry>
+      <material name="neck_right_sheet_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.02 -0.02511 0.019" rpy="-1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/neck_right_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.02" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.02" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_8_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_8_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_8_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_8_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_8_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.078 0.019" rpy="-0 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.078 0.019" rpy="-0 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_8_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_8_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.054 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="head_pitch_assembly">
+    <inertial>
+      <origin xyz="-0.00908431 -0.0264769 -0.019" rpy="0 0 0" />
+      <mass value="0.0139999" />
+      <inertia ixx="8.43538e-06" ixy="-1.30676e-06" ixz="2e-12" iyy="4.49512e-06" iyz="-1e-12" izz="7.25387e-06" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.02 0.09111 -0.019" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/head_pitch_to_yaw.stl" />
+      </geometry>
+      <material name="head_pitch_to_yaw_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.02 0.09111 -0.019" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/head_pitch_to_yaw.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="neck_yaw_assembly">
+    <inertial>
+      <origin xyz="0.000944043 1.54606e-07 -0.0213254" rpy="0 0 0" />
+      <mass value="0.124002" />
+      <inertia ixx="2.80791e-05" ixy="1.71e-10" ixz="-2.78456e-06" iyy="9.70248e-05" iyz="-4.5e-11" izz="9.60327e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="0.038275 0 -0.0555" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+      <material name="roll_bearing_3_material">
+        <color rgba="0.6 0.580392 0.529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.038275 0 -0.0555" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/roll_bearing.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.02 0 -0.14956" rpy="0 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/head_yaw_to_roll.stl" />
+      </geometry>
+      <material name="head_yaw_to_roll_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.02 0 -0.14956" rpy="0 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/head_yaw_to_roll.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.02" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.02" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_9_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_9_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_9_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_9_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_9_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.012 0 -0.019" rpy="-3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.012 0 -0.019" rpy="-3.14159 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_9_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_9_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="3.14159 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="xm430_assem">
+    <inertial>
+      <origin xyz="0.0160191 -6.80304e-05 0.00792267" rpy="0 0 0" />
+      <mass value="0.380052" />
+      <inertia ixx="0.00201883" ixy="5.3451e-08" ixz="-1.61226e-05" iyy="0.00134474" iyz="-1.49816e-06" izz="0.0010394" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/head_bot_sheet.stl" />
+      </geometry>
+      <material name="head_bot_sheet_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/head_bot_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_31.stl" />
+      </geometry>
+      <material name="part_31_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_31.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_29.stl" />
+      </geometry>
+      <material name="part_29_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_29.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_30.stl" />
+      </geometry>
+      <material name="part_30_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_30.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.14892 -0.1 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.14892 -0.1 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_26.stl" />
+      </geometry>
+      <material name="part_26_material">
+        <color rgba="0.945098 0.784314 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_26.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 -0.1 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_3_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 -0.1 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__4.stl" />
+      </geometry>
+      <material name="part_1_15_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.12892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_1__4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.14892 -0.044 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_4_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.14892 -0.044 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.14892 -0.056 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_5_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.14892 -0.056 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.14892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+      <material name="part_32_6_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.14892 0 0.0596159" rpy="1e-12 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/part_32.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.018" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.018" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_10_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_10_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_10_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_10_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_10_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.012 0 -0.019" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_16_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.012 0 -0.019" rpy="0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_10_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_10_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.012 -0 -0.019" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="head">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="head_frame" type="fixed">
+    <origin xyz="0.05369 -0 0.0228062" rpy="1e-12 1.5708 0" />
+    <parent link="xm430_assem" />
+    <child link="head" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  <joint name="head_roll" type="revolute">
+    <origin xyz="0.04095 0 -0.0205" rpy="-0 -1.5708 0" />
+    <parent link="neck_yaw_assembly" />
+    <child link="xm430_assem" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.523599" upper="0.523599" />
+  </joint>
+  
+  <joint name="head_yaw" type="revolute">
+    <origin xyz="0 -0.0581 -0.019" rpy="1.5708 -0 0" />
+    <parent link="head_pitch_assembly" />
+    <child link="neck_yaw_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-2.79253" upper="2.79253" />
+  </joint>
+  
+  <joint name="head_pitch" type="revolute">
+    <origin xyz="-0 0.066 -0" rpy="3.14159 0 0" />
+    <parent link="neck_pitch_assembly" />
+    <child link="head_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.872665" upper="0.872665" />
+  </joint>
+  
+  <joint name="neck_pitch" type="revolute">
+    <origin xyz="0.0009 0.019 0.0911524" rpy="1.5708 -0 -0" />
+    <parent link="trunk_assembly" />
+    <child link="neck_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.349066" upper="1.13446" />
+  </joint>
+  
+  <link name="hip_roll_assembly_2">
+    <inertial>
+      <origin xyz="-0.000681614 -0.000101097 0.0336873" rpy="0 0 0" />
+      <mass value="0.100996" />
+      <inertia ixx="3.23659e-05" ixy="-6.13e-10" ixz="2.26118e-07" iyy="3.50106e-05" iyz="2.2512e-08" izz="1.7269e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0 0.03489 -0.019075" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_bottom.stl" />
+      </geometry>
+      <material name="l_roll_motor_bottom_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.03489 -0.019075" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_bottom.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 0.035 -0.01905" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_top.stl" />
+      </geometry>
+      <material name="l_roll_motor_top_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0.035 -0.01905" rpy="-3.14159 0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_roll_motor_top.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.001 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.001 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_11_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_11_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_11_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_11_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_11_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.05799" rpy="-1.5708 -2.2e-10 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_17_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.05799" rpy="-1.5708 -2.2e-10 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_11_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 2.2e-10 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_11_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0.00011 0.03399" rpy="1.5708 2.2e-10 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_roll_to_pitch_assembly">
+    <inertial>
+      <origin xyz="-0.0512944 -0.000345831 0.021323" rpy="0 0 0" />
+      <mass value="0.106996" />
+      <inertia ixx="3.1738e-05" ixy="-1.0121e-07" ixz="1.03369e-06" iyy="4.77112e-05" iyz="-1.64332e-07" izz="3.14679e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="0.035 -0.065 0.019625" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/right_roll_to_pitch.stl" />
+      </geometry>
+      <material name="right_roll_to_pitch_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.035 -0.065 0.019625" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/right_roll_to_pitch.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0551 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0551 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_12_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_12_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_12_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_12_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_12_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.047685" rpy="-1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_18_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.047685" rpy="-1.5708 -0 -1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_12_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_12_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0561 -0.0002 0.023685" rpy="1.5708 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="knee_and_ankle_assembly_3">
+    <inertial>
+      <origin xyz="-1.87036e-07 0.0601954 0.0196696" rpy="0 0 0" />
+      <mass value="0.102496" />
+      <inertia ixx="5.3125e-05" ixy="5.07e-10" ixz="-1.3e-11" iyy="1.96596e-05" iyz="-6.56172e-07" izz="4.68748e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.1096" rpy="-1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_3_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.1096" rpy="-1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.01606 -0.14365 0.1097" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_5_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 -0.14365 0.1097" rpy="-1.5708 0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 -0.14365 -0.0717" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_6_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 -0.14365 -0.0717" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.02" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.02" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_13_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_13_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_13_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_13_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_13_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.09065 0.019" rpy="0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_19_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.09065 0.019" rpy="0 -0 3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_13_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_13_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.06665 0.019" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="knee_and_ankle_assembly_4">
+    <inertial>
+      <origin xyz="-1.87036e-07 -0.0601954 0.0183304" rpy="0 0 0" />
+      <mass value="0.102496" />
+      <inertia ixx="5.3125e-05" ixy="-5.07e-10" ixz="1.3e-11" iyy="1.96596e-05" iyz="-6.56172e-07" izz="4.68748e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="-0.01606 0.14365 -0.0716" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+      <material name="leg_spacer_4_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 0.14365 -0.0716" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/leg_spacer.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.01606 0.14365 -0.0717" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_7_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.01606 0.14365 -0.0717" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 0.14365 0.1097" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+      <material name="left_knee_to_ankle_left_sheet_8_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 0.14365 0.1097" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/left_knee_to_ankle_left_sheet.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+      <material name="part_10_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_10.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+      <material name="part_14_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_14.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+      <material name="part_12_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_12.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+      <material name="part_13_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_13.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.018" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+      <material name="part_8_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.018" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_8.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+      <material name="part_7_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_7.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+      <material name="part_2_14_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_2.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+      <material name="part_4_14_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_4.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+      <material name="part_6_14_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_6.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+      <material name="part_5_14_material">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_5.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+      <material name="part_11_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_11.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+      <material name="part_16_14_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_16.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.09065 0.019" rpy="3.14159 -0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+      <material name="part_1_20_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.09065 0.019" rpy="3.14159 -0 -3.14159" />
+      <geometry>
+        <mesh filename="package://assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+      <material name="part_9_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_9.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+      <material name="part_3_14_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_3.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+      <material name="part_15_14_material">
+        <color rgba="0.752941 0.752941 0.752941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.06665 0.019" rpy="3.14159 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/part_15.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="foot_assembly_2">
+    <inertial>
+      <origin xyz="0.0106462 -0.0244212 0.0187472" rpy="0 0 0" />
+      <mass value="0.0799077" />
+      <inertia ixx="2.36855e-05" ixy="1.20575e-06" ixz="-5.4156e-08" iyy="8.60059e-05" iyz="3.5916e-07" izz="7.59976e-05" />
+    </inertial>
+    
+    <visual>
+      <origin xyz="0.01606 0.2223 0.10905" rpy="-1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_foot_side.stl" />
+      </geometry>
+      <material name="l_foot_side_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 0.2223 0.10905" rpy="-1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://assets/l_foot_side.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01656 0.2228 0.10955" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_tpu.stl" />
+      </geometry>
+      <material name="foot_bottom_tpu_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01656 0.2228 0.10955" rpy="-1.5708 0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_tpu.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01656 0.2228 0.10955" rpy="-1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_pla.stl" />
+      </geometry>
+      <material name="foot_bottom_pla_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01656 0.2228 0.10955" rpy="-1.5708 -0 -0" />
+      <geometry>
+        <mesh filename="package://assets/foot_bottom_pla.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.01606 0.2223 0.10905" rpy="-1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/foot_top.stl" />
+      </geometry>
+      <material name="foot_top_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.01606 0.2223 0.10905" rpy="-1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://assets/foot_top.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="-0.0157118 -0.0163789 0.01435" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+      <material name="ss_10_actuator__none_3_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0157118 -0.0163789 0.01435" rpy="3.14159 1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+    </collision>
+    
+    <visual>
+      <origin xyz="0.0342975 -0.0163675 0.02375" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+      <material name="ss_10_actuator__none_4_material">
+        <color rgba="0.203922 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0342975 -0.0163675 0.02375" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://assets/ss_10_actuator__none.stl" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="right_foot">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="right_foot_frame" type="fixed">
+    <origin xyz="0.0005 -0.036225 0.01955" rpy="-1.5708 0 -0" />
+    <parent link="foot_assembly_2" />
+    <child link="right_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+  
+  <joint name="right_ankle" type="revolute">
+    <origin xyz="0 -0.07865 -1.537e-09" rpy="0 -0 0" />
+    <parent link="knee_and_ankle_assembly_4" />
+    <child link="foot_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-1.5708" upper="1.5708" />
+  </joint>
+  
+  <joint name="right_knee" type="revolute">
+    <origin xyz="0 0.07865 0.038" rpy="-3.14159 0 -0" />
+    <parent link="knee_and_ankle_assembly_3" />
+    <child link="knee_and_ankle_assembly_4" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-2.0944" upper="2.0944" />
+  </joint>
+  
+  <joint name="right_hip_pitch" type="revolute">
+    <origin xyz="-0.0751 -0.0002 0.035685" rpy="0 1.5708 0" />
+    <parent link="right_roll_to_pitch_assembly" />
+    <child link="knee_and_ankle_assembly_3" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.523599" upper="1.22173" />
+  </joint>
+  
+  <joint name="right_hip_roll" type="revolute">
+    <origin xyz="0.019 -0.00011 0.04599" rpy="1.5708 -0 -1.5708" />
+    <parent link="hip_roll_assembly_2" />
+    <child link="right_roll_to_pitch_assembly" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.436332" upper="0.436332" />
+  </joint>
+  
+  <joint name="right_hip_yaw" type="revolute">
+    <origin xyz="-0.019 -0.035 0.0474424" rpy="3.14159 -0 0" />
+    <parent link="trunk_assembly" />
+    <child link="hip_roll_assembly_2" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-0.523599" upper="0.523599" />
+  </joint>
+</robot>
