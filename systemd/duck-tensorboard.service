@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenDuck shared training TensorBoard
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/SummerProject/scripts/training_monitor.py serve
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

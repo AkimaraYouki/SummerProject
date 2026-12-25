@@ -15,9 +15,11 @@ from isaaclab.app import AppLauncher
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--checkpoint", type=str, required=True)
+parser.add_argument("--checkpoint-back", help="Use the v90 checkpoint for backward motion and evaluate all six signed axes.")
 parser.add_argument("--task", type=str, required=True)
 parser.add_argument("--num_envs", type=int, default=4)
 parser.add_argument("--num_steps", type=int, default=500)
+parser.add_argument("--seed", type=int, default=None)
 parser.add_argument("--out", type=str, default="/home/do/gait_compare.npz")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
@@ -45,12 +47,20 @@ from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper  # noqa: E402
 
 env_cfg = env_cfg_for(args_cli.task)
 env_cfg.scene.num_envs = args_cli.num_envs
+if args_cli.seed is not None:
+    env_cfg.seed = args_cli.seed
 env = gym.make(args_cli.task, cfg=env_cfg)
 agent_cfg = runner_cfg_for(args_cli.task)
 env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
 runner = build_runner(env, agent_cfg)
 load_checkpoint(runner, args_cli.checkpoint)
 policy = runner.get_inference_policy(device=env.unwrapped.device)
+backward_policy = None
+if args_cli.checkpoint_back:
+    backward_task = "Isaac-OpenDuckMini-Joystick-V90-v0"
+    backward_runner = build_runner(env, runner_cfg_for(backward_task))
+    load_checkpoint(backward_runner, args_cli.checkpoint_back)
+    backward_policy = backward_runner.get_inference_policy(device=env.unwrapped.device)
 u = env.unwrapped
 # 이 스크립트는 명령을 직접 고정한다. heading 명령이 그것을 덮어쓰지
 # 않도록 끈다 (2026-08-25, 이것 때문에 v78/v81 측정이 오염됐다).
@@ -78,25 +88,30 @@ CONDS = [
     ("fwd_half", 0.07,  0.0,  0.0),
     ("turn_half", 0.0,  0.0,  0.5),
 ]
+if backward_policy is not None:
+    CONDS = CONDS[:6] + [("turn_right", 0.0, 0.0, -1.0)]
 leg_names = [ACTUATOR_JOINT_NAMES[i] for i in ACT_LEG_JOINT_IDX]
 print(f"[info] gait_period_steps={u._gait_period_steps} dt={u.step_dt}", flush=True)
 
 store = {}
 for name, cx, cy, cw in CONDS:
     obs, _ = env.reset()
+    active_policy = backward_policy if backward_policy is not None and cx < 0 else policy
     q, qr, dq, dqr, vb, vw, vr, ft, wz, wr, pe = [], [], [], [], [], [], [], [], [], [], []
     # 2·3 순위(안정성·효율)를 같은 롤아웃에서 재려고 2026-08-14 추가.
     # 그전에는 자세도 토크도 안 남아서, 6 방향 롤아웃이 있는데도 판정은
     # 전진 한 방향짜리 gait_quality.py 로 했다 — 1 순위를 놓치는 구조였다.
     gv, tq, fz, fv = [], [], [], []   # 투영중력 / 관절토크 / 발 z / 발 속도(몸통)
     bh, fr = [], []   # 몸통 높이 / 레퍼런스 접지
+    terminated = []
     for step in range(args_cli.num_steps):
         u._command[:, 0] = cx
         u._command[:, 1] = cy
         u._command[:, 2] = cw
         with torch.inference_mode():
-            actions = policy(obs)
+            actions = active_policy(obs)
         obs, rew, dones, infos = env.step(actions)
+        terminated.append(u.reset_terminated.cpu().numpy().copy())
         rf = u._current_reference_motion
         q.append(u._robot.data.joint_pos[:, u._joint_ids][:, ACT_LEG_JOINT_IDX].cpu().numpy())
         dq.append(u._robot.data.joint_vel[:, u._joint_ids][:, ACT_LEG_JOINT_IDX].cpu().numpy())
@@ -130,7 +145,7 @@ for name, cx, cy, cw in CONDS:
         cmd=np.array([cx, cy, cw]),
         base_h=np.asarray(bh), feet_ref=np.asarray(fr),
         path_err=np.asarray(pe) if pe else np.zeros((0, 0, 3)),
-        grav=np.asarray(gv), tau=np.asarray(tq),
+        grav=np.asarray(gv), tau=np.asarray(tq), terminated=np.asarray(terminated),
         foot_z=np.asarray(fz), foot_v=np.asarray(fv),
     )
     err = np.linalg.norm(np.asarray(vb)[100:].mean(axis=(0, 1)) - np.array([cx, cy]))
@@ -145,7 +160,8 @@ for name, d in store.items():
 np.savez_compressed(
     args_cli.out, leg_names=np.array(leg_names),
     gait_period_steps=u._gait_period_steps, ctrl_dt=u.step_dt,
-    conds=np.array([c[0] for c in CONDS]), checkpoint=args_cli.checkpoint, **flat,
+    conds=np.array([c[0] for c in CONDS]), checkpoint=args_cli.checkpoint,
+    checkpoint_back=args_cli.checkpoint_back or "", **flat,
 )
 print(f"[done] wrote {args_cli.out}", flush=True)
 env.close()

@@ -83,6 +83,7 @@ import json
 import math
 import os
 import signal
+import struct
 import sys
 import threading
 import time
@@ -92,8 +93,9 @@ import onnxruntime as ort
 from smbus2 import SMBus, i2c_msg
 
 from feet_contacts import FeetContacts
-from rustypot_hwi import (HWI, NAMES, LEG_NAMES, LEG_IDS, BY_NAME, TICK_RAD,
-                          LEG_P_MATCHED, SIM_STIFFNESS, joint_stiffness)
+from ops_runtime import SessionLog, file_identity
+from rustypot_hwi import (HWI, NAMES, IDS, LEG_NAMES, LEG_IDS, BY_NAME, TICK_RAD,
+                          LEG_P_MATCHED, SIM_STIFFNESS, joint_stiffness, tick_of, rad_of)
 
 # ── 관절 상수 (source: joystick_env_cfg.py READY_JOINT_POS_G125_ZNECK, 2026-08-08
 # 데스크탑에서 직접 대조 확인 — joint_order.py 의 7/28 자 READY_JOINT_POS 는
@@ -165,6 +167,23 @@ MAX_MOTOR_VEL = 4.82        # rad/s, joystick_env_cfg.py max_motor_velocity (전
 GAIT_PERIOD_STEPS = 27      # ref_g125 레퍼런스 주기, 0.54s @ 50Hz (joystick_env.py._gait_period_steps)
 STANDSTILL_HOLD_THRESH = 0.01  # ‖command[:3]‖ 이하면 위상을 0(=cos,sin=1,0)에 고정
 CONTROL_HZ = 50.0
+
+
+def deployment_registers(hwi):
+    """Read actual mode/gains/current limits once, outside the timed loop."""
+    modes = hwi.io.sync_read_raw_data(IDS, 11, 1)
+    gains = hwi.io.sync_read_raw_data(IDS, 80, 6)
+    limits = hwi.io.sync_read_raw_data(IDS, 38, 2)
+    goals = hwi.io.sync_read_raw_data(IDS, 102, 2)
+    return {n: {'id': i, 'operating_mode': modes[k][0],
+                'position_d': struct.unpack('<HHH', gains[k])[0],
+                'position_i': struct.unpack('<HHH', gains[k])[1],
+                'position_p': struct.unpack('<HHH', gains[k])[2],
+                'current_limit_ticks': int.from_bytes(limits[k], 'little'),
+                'goal_current_ticks': int.from_bytes(goals[k], 'little', signed=True)}
+            for k, (n, i) in enumerate(zip(NAMES, IDS))}
+
+
 #: 이 아래로 떨어지면 브라운아웃으로 보고 멈춘다 (V).
 #: XM430 의 Min Voltage Limit 레지스터가 95 = 9.5 V 이고 그 아래는 규격 밖이라
 #: 명령해도 토크가 안 난다. 여유를 조금 두고 10.0 으로 잡았다.
@@ -226,6 +245,13 @@ def choose_back_policy(using_back: bool, vx: float) -> bool:
     if using_back:
         return vx < BACK_LEAVE_VX
     return vx < BACK_ENTER_VX
+
+
+def yaw_sample_interval(previous_ns: int | None, current_ns: int) -> float:
+    """Use IMU read timestamps for heading integration, bounding long stalls."""
+    if previous_ns is None:
+        return DT
+    return min(max((current_ns - previous_ns) / 1e9, 0.0), 0.100)
 
 
 def leash_path_yaw(robot_yaw: float, path_yaw: float, clip: float) -> float:
@@ -374,6 +400,39 @@ def smoothstep(t):
     return t * t * (3.0 - 2.0 * t)
 
 
+def start_pose_issues(position, joints, tolerance=0.002):
+    """Reject invalid/multi-turn starting coordinates before any torque write.
+
+    Current-based position mode supports multiple turns. Never modulo its
+    encoder values in software: a goal on another turn can command a full turn.
+    """
+    values = list(position)
+    if len(values) != len(joints):
+        return ['joint count mismatch']
+    problems = []
+    for value, (name, _id, _sign, _low, _high) in zip(values, joints):
+        # URDF limits constrain policy targets, not an unpowered starting pose.
+        # goto_ready already recovers such poses by interpolating raw ticks.
+        if not math.isfinite(float(value)) or abs(float(value)) > math.pi+tolerance:
+            problems.append(f'{name}: {math.degrees(float(value)):+.1f}° '
+                            '(단일 회전 좌표 범위 밖 · 회전수 기준 확인 필요)')
+    return problems
+
+
+def startup_tick_targets(start, goal, blend):
+    """goto_ready's raw-tick interpolation; never clip the initial pose."""
+    if len(start)!=len(goal) or not math.isfinite(blend):
+        raise ValueError('Invalid startup interpolation')
+    s=max(0.,min(1.,blend))
+    return [int(round(a+s*(b-a))) for a,b in zip(start,goal)]
+
+
+def validate_policy_shape(session):
+    if (len(session.get_inputs())!=1 or session.get_inputs()[0].shape[-1]!=107
+            or len(session.get_outputs())!=1 or session.get_outputs()[0].shape[-1]!=14):
+        raise ValueError('정책 입출력은 obs 107 → action 14여야 합니다.')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--onnx", default=None,
@@ -445,9 +504,20 @@ def main():
                          "기본은 버튼 개수를 보고 자동으로 고른다")
     ap.add_argument("--joy-no-deadman", action="store_true",
                     help="RT 를 안 잡아도 명령이 나간다 (권하지 않는다)")
-    ap.add_argument("--seconds", type=float, default=20.0, help="정책 루프 실행 시간(초)")
+    ap.add_argument("--seconds", type=float, default=20.0, help="정책 루프 실행 시간(초), 0=종료할 때까지")
     ap.add_argument("--dry-run", action="store_true", help="모터/IMU 안 건드리고 로드만 확인")
+    ap.add_argument("--command-protocol", choices=("legacy", "v2"), default="legacy")
+    ap.add_argument("--command-peer", help="수신할 데스크톱 IP (v2 운용 시 권장)")
+    ap.add_argument("--command-timeout", type=float, default=0.3)
+    ap.add_argument("--ops-log-root", default=os.path.expanduser("~/rl_logs/sessions"))
+    ap.add_argument("--session-tag", default="", help="바닥·전원·실험 목적 등 조건 메모")
+    ap.add_argument("--gui-confirmed", action="store_true",
+                    help="관제 UI에서 사람이 배터리와 지지 상태를 확인한 실행")
     args = ap.parse_args()
+    if args.action_lpf_alpha is not None and not 0 <= args.action_lpf_alpha < 1:
+        ap.error('--action-lpf-alpha must be in [0,1)')
+    if not 1 <= args.current <= 1193 or not 0 <= args.pgain <= 16383 or not 0 <= args.dgain <= 16383:
+        ap.error('current/P/D register range error')
 
     # 명령원은 하나여야 한다. 고정 명령과 조이스틱을 같이 주면 매 스텝 조이스틱이
     # command[:3] 을 덮어써서 --vx 가 조용히 무시된다 — 로그만 보고는 왜 안 갔는지
@@ -471,6 +541,7 @@ def main():
     sess = None
     if args.onnx is not None:
         sess = ort.InferenceSession(args.onnx, providers=["CPUExecutionProvider"])
+        validate_policy_shape(sess)
         print(f"[rl_walk] 정책 로드: {args.onnx}")
     if args.onnx_back is not None and args.onnx is None:
         ap.error("--onnx-back 은 --onnx 와 같이 써야 한다")
@@ -493,6 +564,7 @@ def main():
     sess_back, meta_back = None, {}
     if args.onnx_back is not None:
         sess_back = ort.InferenceSession(args.onnx_back, providers=["CPUExecutionProvider"])
+        validate_policy_shape(sess_back)
         mp = os.path.join(os.path.dirname(os.path.abspath(args.onnx_back)), "policy.meta.json")
         if os.path.exists(mp):
             with open(mp) as f:
@@ -587,14 +659,14 @@ def main():
         print("[dry-run] 모터/IMU/GPIO 를 열지 않았다. ONNX 로드만 확인했다.")
         return
 
-    if not sys.stdin.isatty():
+    if not args.gui_confirmed and not sys.stdin.isatty():
         raise SystemExit(
             "TTY 가 아니다. 로봇이 걷는 동작이라 사람이 보고 있어야 한다.\n"
             "  ssh -t parksuho@192.168.137.7 'python3 ~/rl_walk.py ...'")
 
     print("\n⚠️  로봇이 매달려 있는지(발이 바닥에 안 닿는지) 확인할 것. "
           "바닥에 세우면 넘어진다.")
-    if input("   매달려 있으면 'go' 입력: ").strip().lower() != "go":
+    if not args.gui_confirmed and input("   매달려 있으면 'go' 입력: ").strip().lower() != "go":
         print("취소했다.")
         return
 
@@ -604,7 +676,8 @@ def main():
     cmd_src = "심 중계" if args.cmd_udp_port is not None else "조이스틱"
     if args.cmd_udp_port is not None:
         from cmd_udp import CommandReceiver
-        cmd_rx = CommandReceiver(port=args.cmd_udp_port)
+        cmd_rx = CommandReceiver(port=args.cmd_udp_port, protocol=args.command_protocol,
+                                 peer=args.command_peer, timeout=args.command_timeout)
         print(f"[rl_walk] 명령을 UDP {args.cmd_udp_port} 에서 받는다 — "
               f"--vx/--vy/--wz 는 무시된다. 패킷이 오기 전까지는 정지 명령이다.")
     elif args.joy is not None:
@@ -650,8 +723,30 @@ def main():
                 return
     threading.Thread(target=estop_watcher, daemon=True).start()
 
+    run_log = None
+    arm_attempted = False
     try:
+        run_log = SessionLog(args.ops_log_root, "robot", {
+            "tag": args.session_tag, "policy": file_identity(args.onnx),
+            "policy_back": file_identity(args.onnx_back), "policy_meta": meta,
+            "policy_meta_back": meta_back, "runtime": file_identity(__file__),
+            "hwi": file_identity(os.path.join(os.path.dirname(__file__), "rustypot_hwi.py")),
+            "calibrations": {n: file_identity(os.path.expanduser("~/" + n))
+                             for n in ("joint_calibration.json", "imu_calibration.json")
+                             if os.path.exists(os.path.expanduser("~/" + n))},
+            "joint_order": list(NAMES), "control_hz": CONTROL_HZ,
+            "command_protocol": args.command_protocol, "command_peer": args.command_peer,
+            "argv": sys.argv, "units": "SI; joint angles rad, timestamps monotonic ns",
+            "observation": "raw 107 values in rl_walk assembly order; ONNX includes normalization",
+        })
+        print(f"[rl_walk] 운용 세션: {run_log.path}", flush=True)
+        run_log.record("event", event="preflight")
         start_pos = np.array(hwi.get_present_positions(), dtype=np.float32)
+        issues = start_pose_issues(start_pos, [BY_NAME[n] for n in NAMES])
+        if issues:
+            run_log.record('event', event='preflight_rejected', issues=issues, register_writes=0)
+            raise RuntimeError('토크를 켜지 않았습니다. 시작 관절의 회전수 좌표가 유효하지 않습니다. '
+                               '몸통을 지지하고 자세/회전수 기준을 확인하세요.\n' + '\n'.join(issues))
 
         # 지금 자세가 이 정책의 READY 와 얼마나 다른가. goto_ready 를 **다른**
         # 정책으로 돌려 놓고 이걸 켜면 램프인이 그 차이를 3 초에 메우면서
@@ -682,6 +777,7 @@ def main():
                       f"10축 합계가 순간 5 A 를 넘으므로 곧 {BROWNOUT_V:.1f} V 아래로 "
                       f"떨어진다. 충전하거나 파워서플라이 전류한계를 올리고 다시 할 것.")
 
+        arm_attempted = True
         hwi.arm()
         # 전류 상한을 **토크로 환산해서** 찍는다. 암페어만 보면 심의 effort_limit
         # 과 비교할 수가 없어서, 2026-08-12 까지 실기가 심의 42 % 토크로 도는 걸
@@ -724,15 +820,41 @@ def main():
                   f"(그 너머는 오차가 커져도 토크가 안 는다)")
 
         # 1) 램프인: 현재 자세 -> READY.
-        print(f"[rl_walk] 램프인 {args.rampin:.1f}s -> READY 자세")
-        t0 = time.time()
+        start_ticks = hwi.io.sync_read_present_position(IDS)
+        if len(start_ticks)!=len(IDS):
+            raise RuntimeError('READY 보간 시작 위치 읽기 실패')
+        issues=start_pose_issues([rad_of(n,p) for n,p in zip(NAMES,start_ticks)],
+                                 [BY_NAME[n] for n in NAMES])
+        if issues:
+            raise RuntimeError('READY 시작 회전수 좌표 확인 필요: '+'; '.join(issues))
+        ready_ticks=[tick_of(n,float(v)) for n,v in zip(NAMES,READY_ARR)]
+        ramp_duration=max(args.rampin,1.5*max(abs(b-a) for a,b in zip(start_ticks,ready_ticks))*TICK_RAD/MAX_MOTOR_VEL)
+        print(f"[rl_walk] 현재 tick에서 {ramp_duration:.1f}s 보간 -> READY 자세")
+        run_log.record('event',event='ready_ramp',start_ticks=list(start_ticks),goal_ticks=ready_ticks,
+                       requested_duration_s=args.rampin,duration_s=ramp_duration)
+        stalled_since=[None]*len(IDS)
+        ramp_step=0
+        t0 = time.monotonic()
         while not _hold["stop"]:
-            u = (time.time() - t0) / max(args.rampin, 1e-6)
+            if cmd_rx is not None and cmd_rx.estopped:
+                _hold['stop'] = True
+                break
+            u = (time.monotonic() - t0) / max(ramp_duration, 1e-6)
             if u >= 1.0:
                 break
             s = smoothstep(u)
-            pos = start_pos + (READY_ARR - start_pos) * s
-            hwi.set_position_vec(pos)
+            want=startup_tick_targets(start_ticks,ready_ticks,s)
+            hwi.io.sync_write_goal_position(IDS,want)
+            ramp_step+=1
+            if ramp_step%5==0:
+                actual=hwi.io.sync_read_present_position(IDS)
+                if len(actual)!=len(IDS):raise RuntimeError('READY 중 관절 위치 읽기 실패')
+                now=time.monotonic()
+                for k,(p,g) in enumerate(zip(actual,want)):
+                    if abs(p-g)>120:
+                        if stalled_since[k] is None:stalled_since[k]=now
+                        elif now-stalled_since[k]>1.0:raise RuntimeError(f'READY 중 {NAMES[k]} 추종 오차 지속 · 현재 위치 홀드')
+                    else:stalled_since[k]=None
             time.sleep(DT)
         if not _hold["stop"]:
             hwi.set_position_vec(READY_ARR)
@@ -795,6 +917,7 @@ def main():
         # 로그 옆에 실행 조건을 통째로 남긴다. CSV 만 나중에 봐도 어떤 정책·
         # 어떤 상한·어떤 상수로 돈 건지 되짚을 수 있어야 갭 비교가 가능하다.
         side = {
+            "deployment_registers": deployment_registers(hwi),
             "started": time.strftime("%Y-%m-%d %H:%M:%S"),
             "onnx": os.path.abspath(args.onnx) if args.onnx else None,
             "policy_meta": meta,
@@ -841,12 +964,13 @@ def main():
         }
         with open(os.path.splitext(LOG_PATH)[0] + ".meta.json", "w") as _sf:
             json.dump(side, _sf, ensure_ascii=False, indent=1)
+        run_log.record("configuration", **side)
 
-        t_start = time.time()
+        t_start = time.monotonic()
         step = 0
         over_budget_count = 0
         over_budget_worst = 0.0
-        t_window0 = time.time()
+        t_window0 = time.monotonic()
         nonfatal_seen = set()
         fatal_pending = None
         # --path-imu 상태. 로봇 방향은 자이로 z 적분, 경로 방향은 명령 적분.
@@ -880,9 +1004,12 @@ def main():
         VOLT_PHASE = 0
         HW_ERR_PHASE = 12
         brownout = 0
+        voltage_sample_ns = None
+        error_sample_ns = None
         goal_sent = READY_ARR.copy()
         ms = dict(imu=0.0, read=0.0, infer=0.0, write=0.0)
         t_prev = None
+        prev_imu_sample_ns = None
         # 이 버스에서 hw_error SyncRead 하나가 ~16ms 다. 2026-08-09 로그 실측:
         # step%10==0 인 루프만 84.9ms, 나머지는 20.2ms 였다(전체의 10%, 100초 중
         # 25초 손실). 그 루프에서 read 를 4번 했기 때문이다 —
@@ -893,8 +1020,8 @@ def main():
         HW_ERR_PERIOD = 25
         # 위치+속도는 매 루프 필수(관측벡터에 직접 들어감) — 한 번의 SyncRead로 묶는다.
         # hw_error 는 안전 확인용이라 몇 루프에 한 번이면 충분하다.
-        while not _hold["stop"] and (time.time() - t_start) < args.seconds:
-            t0 = time.time()
+        while not _hold["stop"] and (args.seconds<=0 or (time.monotonic() - t_start) < args.seconds):
+            t0 = time.monotonic()
 
             if cmd_rx is not None:
                 if not _cmd_seen and not cmd_rx.stale:
@@ -909,48 +1036,8 @@ def main():
                 if args.action_lpf_alpha_auto:
                     args.action_lpf_alpha = _alpha_for(command[:3])
 
-            _ta = time.time()
-            gyro, accel, grav = imu.read()
-            if lean_R is not None:
-                # 세 벡터를 같은 회전으로 돌려야 관측이 서로 모순되지 않는다.
-                gyro = lean_R @ np.asarray(gyro, dtype=np.float64)
-                accel = lean_R @ np.asarray(accel, dtype=np.float64)
-                grav = lean_R @ np.asarray(grav, dtype=np.float64)
-            if args.path_imu:
-                if np.linalg.norm(command[:3]) <= STANDSTILL_HOLD_THRESH:
-                    # 정지는 정지다 (2026-08-18, 사용자 결정).
-                    #
-                    # 래치(멈춘 순간 방향을 목표로 붙잡기)도 해 봤지만 사용자가
-                    # "정지는 잘되는데 오차 때문에 발이 조금씩 돌아간다" 고 했다.
-                    # 로봇은 실제로 안 도는데(35.9 초에 -7.3 도) 적분 오차만
-                    # 쌓여서 정책이 헛되이 되돌리려 한 것이다. 명령이 없으면
-                    # 따라갈 경로도 없으니 오차는 0 이 맞다.
-                    robot_yaw = path_yaw = 0.0
-                    path_err_arr = PATH_ERROR_FIXED
-                    path_yaw_err = 0.0
-                else:
-                    robot_yaw = _wrap(robot_yaw + (float(gyro[2]) - gyro_bias) * DT)
-                    # 경로 방향은 **명령**을 적분한다 — 심의 path frame 과 같다.
-                    path_yaw = _wrap(path_yaw + float(command[2]) * DT)
-                    path_yaw = leash_path_yaw(robot_yaw, path_yaw, args.path_yaw_clip)
-                    ye = _wrap(robot_yaw - path_yaw)
-                    path_err_arr = np.array(
-                        [0.0, math.cos(ye), math.sin(ye)], dtype=np.float32)
-                    path_yaw_err = ye
-            _tb = time.time()
-            leg_pos, leg_vel, leg_cur, leg_pwm = hwi.get_leg_pos_vel()
-            _tc = time.time()
-            ms["imu"] = (_tb - _ta) * 1e3
-            ms["read"] = (_tc - _tb) * 1e3
-            # 머리 4축은 lock_head_joints=true 라 안 읽는다(SyncRead 14->10축,
-            # 버스 시간 절약) — 항상 READY 로 고정 명령 나가니 rel=0/vel=0 으로 채운다.
-            pos = READY_ARR.copy()
-            vel = np.zeros(14, dtype=np.float32)
-            pos[LEG_IDX] = leg_pos
-            vel[LEG_IDX] = leg_vel
-            contact = np.array(feet.get(), dtype=np.float32)
-
             if step % HW_ERR_PERIOD == HW_ERR_PHASE or fatal_pending is not None:
+                error_sample_ns = time.monotonic_ns()
                 # Shutdown 마스크에 걸린 에러(과열/전기충격/과부하)만 정지 사유다.
                 # 마스크 밖 비트는 모터가 계속 도는 상태라 멈출 이유가 없다.
                 #
@@ -999,6 +1086,7 @@ def main():
                 vb = hwi.io.sync_read_raw_data(LEG_IDS, 144, 3)
                 volts = [(b[0] | (b[1] << 8)) / 10.0 for b in vb]
                 temps = [b[2] for b in vb]
+                voltage_sample_ns = time.monotonic_ns()
 
                 # ── 브라운아웃 가드 ────────────────────────────────────────
                 # 2026-08-12: v46 런에서 t=2.0 s 에 전원이 11.3 V -> 8.7 V 로
@@ -1026,6 +1114,51 @@ def main():
                 else:
                     brownout = 0
 
+            # Read the observation sensors back to back after the slow diagnostic polls.
+            joint_read_start_ns = time.monotonic_ns()
+            leg_pos, leg_vel, leg_cur, leg_pwm = hwi.get_leg_pos_vel()
+            joint_sample_ns = time.monotonic_ns()
+            gyro, accel, grav = imu.read()
+            imu_sample_ns = time.monotonic_ns()
+            imu_dt = yaw_sample_interval(prev_imu_sample_ns, imu_sample_ns)
+            prev_imu_sample_ns = imu_sample_ns
+            ms["read"] = (joint_sample_ns - joint_read_start_ns) / 1e6
+            ms["imu"] = (imu_sample_ns - joint_sample_ns) / 1e6
+
+            # The policy observes only the ten leg motors. Head targets remain fixed.
+            pos = READY_ARR.copy()
+            vel = np.zeros(14, dtype=np.float32)
+            pos[LEG_IDX] = leg_pos
+            vel[LEG_IDX] = leg_vel
+            contact = np.array(feet.get(), dtype=np.float32)
+
+            if lean_R is not None:
+                # 세 벡터를 같은 회전으로 돌려야 관측이 서로 모순되지 않는다.
+                gyro = lean_R @ np.asarray(gyro, dtype=np.float64)
+                accel = lean_R @ np.asarray(accel, dtype=np.float64)
+                grav = lean_R @ np.asarray(grav, dtype=np.float64)
+            if args.path_imu:
+                if np.linalg.norm(command[:3]) <= STANDSTILL_HOLD_THRESH:
+                    # 정지는 정지다 (2026-08-18, 사용자 결정).
+                    #
+                    # 래치(멈춘 순간 방향을 목표로 붙잡기)도 해 봤지만 사용자가
+                    # "정지는 잘되는데 오차 때문에 발이 조금씩 돌아간다" 고 했다.
+                    # 로봇은 실제로 안 도는데(35.9 초에 -7.3 도) 적분 오차만
+                    # 쌓여서 정책이 헛되이 되돌리려 한 것이다. 명령이 없으면
+                    # 따라갈 경로도 없으니 오차는 0 이 맞다.
+                    robot_yaw = path_yaw = 0.0
+                    path_err_arr = PATH_ERROR_FIXED
+                    path_yaw_err = 0.0
+                else:
+                    robot_yaw = _wrap(robot_yaw + (float(gyro[2]) - gyro_bias) * imu_dt)
+                    # 경로 방향은 **명령**을 적분한다 — 심의 path frame 과 같다.
+                    path_yaw = _wrap(path_yaw + float(command[2]) * imu_dt)
+                    path_yaw = leash_path_yaw(robot_yaw, path_yaw, args.path_yaw_clip)
+                    ye = _wrap(robot_yaw - path_yaw)
+                    path_err_arr = np.array(
+                        [0.0, math.cos(ye), math.sin(ye)], dtype=np.float32)
+                    path_yaw_err = ye
+
             joint_pos_rel = pos - READY_ARR
             joint_vel_scaled = vel * DOF_VEL_SCALE
             phase = 2.0 * math.pi * imitation_i / GAIT_PERIOD_STEPS
@@ -1052,8 +1185,11 @@ def main():
                 projected_gravity,
             ]).astype(np.float32)
             assert obs.shape[0] == 107, f"obs 차원 {obs.shape[0]} != 107"
+            if not np.isfinite(obs).all():
+                run_log.record("event", event="fault", reason="nonfinite observation")
+                break
 
-            _td = time.time()
+            _td = time.monotonic()
             if zero_action:
                 action = np.zeros(14, dtype=np.float32)
             else:
@@ -1061,12 +1197,15 @@ def main():
                     nb = choose_back_policy(using_back, float(command[0]))
                     if nb != using_back:
                         back_switches += 1
-                        print(f"[rl_walk] t={time.time()-t_start:6.2f}s 정책 전환 -> "
+                        print(f"[rl_walk] t={time.monotonic()-t_start:6.2f}s 정책 전환 -> "
                               f"{'후진' if nb else '전진'} (vx={command[0]:+.3f})", flush=True)
                         using_back = nb
                 active = sess_back if using_back else sess
                 action = active.run(None, {"obs": obs.reshape(1, 107)})[0].reshape(14)
-            ms["infer"] = (time.time() - _td) * 1e3
+            ms["infer"] = (time.monotonic() - _td) * 1e3
+            if not np.isfinite(action).all():
+                run_log.record("event", event="fault", reason="nonfinite action")
+                break
 
             # 액션 저역필터 (docs/reports/lowpass_2026-08-09.md 실험 A). alpha=0이면
             # action_filt == action 그대로라 no-op. last_act(obs 이력)은 v35가 학습
@@ -1079,14 +1218,51 @@ def main():
             target[HEAD_IDX] = READY_ARR[HEAD_IDX]  # lock_head_joints=true
 
             motor_targets = np.clip(target, motor_targets - max_delta, motor_targets + max_delta)
-            _te = time.time()
+            _te = time.monotonic()
             # 반환값 = tick_of 클램프까지 거쳐 **실제로 서보에 나간** 각도.
             goal_sent = np.array(hwi.set_position_vec(motor_targets), dtype=np.float32)
-            ms["write"] = (time.time() - _te) * 1e3
-
-            _now = time.time()
+            goal_write_ns = time.monotonic_ns()
+            _now = goal_write_ns / 1e9
+            ms["write"] = (_now - _te) * 1e3
             _dt = (_now - t_prev) if t_prev is not None else 0.0
             t_prev = _now
+            link = cmd_rx.snapshot() if hasattr(cmd_rx, "snapshot") else None
+            run_log.record("control", step=step, t_s=_now-t_start,
+                           command=command[:3].tolist(), link=link,
+                           policy_back=using_back, obs=obs.tolist(), action=action.tolist(),
+                           filtered_action=action_filt.tolist(), target=target.tolist(),
+                           motor_target=motor_targets.tolist(), goal=goal_sent.tolist(),
+                           position=pos.tolist(), velocity=vel.tolist(),
+                           current=list(leg_cur), pwm=list(leg_pwm),
+                           voltage=list(volts), temperature=list(temps), errors=list(leg_err),
+                           imu_sample_ns=imu_sample_ns, joint_sample_ns=joint_sample_ns,
+                           imu_integrate_dt_s=imu_dt, goal_write_ns=goal_write_ns,
+                           voltage_sample_ns=voltage_sample_ns, error_sample_ns=error_sample_ns,
+                           timing_ms=dict(ms, total=(_now-t0)*1000),
+                           lpf_alpha=float(alpha), phase=int(imitation_i))
+            if hasattr(cmd_rx, "set_status") and step % 5 == 0:
+                cmd_rx.set_status(mode="ACTIVE" if np.linalg.norm(command[:3]) > 0.01 else "READY",
+                                  policy="back" if using_back else "forward", step=step,
+                                  policy_name=os.path.basename(os.path.dirname(args.onnx_back if using_back else args.onnx)) if args.onnx else 'READY',
+                                  control_mode='ready' if zero_action else 'policy',
+                                  applied_lpf=round(float(alpha),3),
+                                  applied_pid=[ps[0] if ps else None, gains[0][1], args.current],
+                                  yaw_error_deg=round(math.degrees(path_yaw_err),2),
+                                  gravity=[round(float(x),4) for x in projected_gravity],
+                                  torque_legs=int(sum(tqen)),
+                                  # UI telemetry is compact; full precision remains in JSONL.
+                                  position=[round(float(x),4) for x in pos],
+                                  velocity=[round(float(x),3) for x in vel],
+                                  gyro=[round(float(x),3) for x in gyro],
+                                  goal=[round(float(x),4) for x in goal_sent],
+                                  measured_joint_mask=[i in LEG_IDX for i in range(14)],
+                                  current=[round(float(x),3) for x in leg_cur], voltage=list(volts), temperature=list(temps),
+                                  errors=list(leg_err), joint_sample_ns=joint_sample_ns,
+                                  voltage_sample_ns=voltage_sample_ns,
+                                  accel=[round(float(x),3) for x in accel], contact=contact.tolist(),
+                                  voltage_min=min(volts) if all(volts) else None,
+                                  temperature_max=max(temps), loop_ms=(_now-t0)*1000,
+                                  dropped_logs=run_log.dropped, log_error=run_log.error)
             log_w.writerow(
                 [f"{_now-t_start:.4f}", step, f"{_dt:.4f}", imitation_i,
                  f"{ms['imu']:.2f}", f"{ms['read']:.2f}", f"{ms['infer']:.2f}",
@@ -1122,12 +1298,12 @@ def main():
                 imitation_i = 0
 
             step += 1
-            took = time.time() - t0
+            took = time.monotonic() - t0
             over_budget_count += 1 if took > DT else 0
             over_budget_worst = max(over_budget_worst, took - DT)
             if step % 50 == 0:
-                hz = 50.0 / (time.time() - t_window0) if step > 0 else 0.0
-                print(f"[rl_walk] t={time.time()-t_start:5.1f}s  {hz:4.1f}Hz  "
+                hz = 50.0 / (time.monotonic() - t_window0) if step > 0 else 0.0
+                print(f"[rl_walk] t={time.monotonic()-t_start:5.1f}s  {hz:4.1f}Hz  "
                       f"contact L{int(contact[0])}R{int(contact[1])}  "
                       f"gyro=({gyro[0]:+.2f},{gyro[1]:+.2f},{gyro[2]:+.2f})"
                       + (f"  예산초과 {over_budget_count}/50 (최대 +{over_budget_worst:.3f}s)"
@@ -1141,10 +1317,10 @@ def main():
                       flush=True)
                 over_budget_count = 0
                 over_budget_worst = 0.0
-                t_window0 = time.time()
+                t_window0 = time.monotonic()
             time.sleep(max(0.0, DT - took))
 
-        print(f"\n[rl_walk] 종료 — {step} 스텝 / {time.time()-t_start:.2f}s")
+        print(f"\n[rl_walk] 종료 — {step} 스텝 / {time.monotonic()-t_start:.2f}s")
         if sess_back is not None:
             print(f"[rl_walk] 전진/후진 정책 전환 {back_switches}회")
     finally:
@@ -1164,15 +1340,20 @@ def main():
         if "log_f" in locals() and not log_f.closed:
             log_f.close()
             print(f"[rl_walk] 스텝 로그 저장: {LOG_PATH}")
-        try:
-            hwi.hold_here()
-            print("[rl_walk] 현재 위치 홀드. 토크는 켜둔 채로 둔다 — "
-                  "풀려면 python3 ~/home_position.py --release")
-        except Exception as e:
-            print(f"[rl_walk] 종료 중 홀드 실패: {e}")
+        if arm_attempted:
+            try:
+                hwi.hold_here()
+                print("[rl_walk] 현재 위치 홀드. 토크는 켜둔 채로 둔다 — "
+                      "풀려면 python3 ~/home_position.py --release")
+            except Exception as e:
+                print(f"[rl_walk] 종료 중 홀드 실패: {e}")
         feet.stop()
         if cmd_rx is not None:
             cmd_rx.close()
+        if run_log is not None:
+            run_log.record("event", event="hold_on_exit" if arm_attempted else "preflight_exit",
+                           arm_attempted=arm_attempted, steps=step if "step" in locals() else 0)
+            run_log.close()
 
 
 if __name__ == "__main__":

@@ -117,16 +117,16 @@ def test_idle_pad_commands_nothing_on_either_layout():
         assert command_from_gamepad(pad, X_RANGE, Y_RANGE, YAW_RANGE) == (0.0, 0.0, 0.0)
 
 
-def test_right_stick_strafes_on_the_detected_axis():
-    """오른쪽 스틱 가로 = 게걸음(vy). 판별된 축을 써야 한다."""
+def test_right_stick_rotates_on_the_detected_axis():
+    """오른쪽 스틱 가로 = 회전(wz). 판별된 축을 써야 한다."""
     pad = _pad_fed_with(
         *_resting({4: -32767, 5: -32767}),
         _event(JS_EVENT_AXIS, AXIS_RIGHT_X_MODERN, 32767),
     )
     pad.poll()
     vx, vy, yaw = command_from_gamepad(pad, X_RANGE, Y_RANGE, YAW_RANGE)
-    assert vy < -0.19, "오른쪽으로 밀면 -y 로 게걸음"
-    assert yaw == 0.0, "오른쪽 스틱은 더 이상 회전이 아니다"
+    assert yaw < -0.99, "오른쪽으로 밀면 시계 회전"
+    assert vy == 0.0
 
 
 def test_deadzone_zeroes_small_drift_and_rescales():
@@ -153,8 +153,8 @@ def test_stick_direction_matches_robot_frame():
     """스틱을 미는 방향으로 로봇이 가야 한다.
     로봇 기준 +x 앞, +y 왼쪽, yaw 반시계 +. 스틱은 위/왼쪽이 음수다.
 
-    배치(2026-07-30 사용자 요청으로 두 스틱의 가로축을 맞바꿈):
-      왼쪽 세로=전후, 왼쪽 가로=회전, 오른쪽 가로=게걸음
+    현재 배치:
+      왼쪽 세로=전후, 왼쪽 가로=게걸음, 오른쪽 가로=회전
     """
     up = _pad_fed_with(*_resting({1: -32767, 4: -32767, 5: -32767}))
     up.poll()
@@ -162,13 +162,13 @@ def test_stick_direction_matches_robot_frame():
 
     left = _pad_fed_with(*_resting({0: -32767, 4: -32767, 5: -32767}))
     left.poll()
-    assert command_from_gamepad(left, X_RANGE, Y_RANGE, YAW_RANGE)[2] > 0, "왼쪽 스틱 좌 = 반시계 회전"
+    assert command_from_gamepad(left, X_RANGE, Y_RANGE, YAW_RANGE)[1] > 0, "왼쪽 스틱 좌 = 왼쪽 횡이동"
 
     # 오른쪽 스틱을 왼쪽으로 밀면 2번이 -1이 되어 판별이 모호해진다. 그래서
     # 여기서는 오른쪽으로 밀어 -y 를 확인한다 (모호한 경우 자체는 아래 테스트에서).
     right_stick = _pad_fed_with(*_resting({2: 32767, 4: -32767, 5: -32767}))
     right_stick.poll()
-    assert command_from_gamepad(right_stick, X_RANGE, Y_RANGE, YAW_RANGE)[1] < 0, "오른쪽 스틱 우 = -y 게걸음"
+    assert command_from_gamepad(right_stick, X_RANGE, Y_RANGE, YAW_RANGE)[2] < 0, "오른쪽 스틱 우 = 시계 회전"
 
 
 def test_ambiguous_layout_falls_back_to_modern_and_says_so():
@@ -180,18 +180,18 @@ def test_ambiguous_layout_falls_back_to_modern_and_says_so():
     assert "모호" in pad.layout
 
 
-def test_left_and_right_horizontal_axes_are_swapped():
+def test_left_strafes_and_right_rotates():
     """사용자 요청으로 맞바꾼 것 — 되돌아가면 여기서 잡힌다.
-    왼쪽 가로는 회전만, 오른쪽 가로는 게걸음만 건드려야 한다."""
+    왼쪽 가로는 게걸음만, 오른쪽 가로는 회전만 건드려야 한다."""
     left_only = _pad_fed_with(*_resting({0: 32767, 4: -32767, 5: -32767}))
     left_only.poll()
     vx, vy, yaw = command_from_gamepad(left_only, X_RANGE, Y_RANGE, YAW_RANGE)
-    assert yaw != 0.0 and vy == 0.0, "왼쪽 스틱 가로는 회전만"
+    assert vy != 0.0 and yaw == 0.0
 
     right_only = _pad_fed_with(*_resting({2: 32767, 4: -32767, 5: -32767}))
     right_only.poll()
     vx, vy, yaw = command_from_gamepad(right_only, X_RANGE, Y_RANGE, YAW_RANGE)
-    assert vy != 0.0 and yaw == 0.0, "오른쪽 스틱 가로는 게걸음만"
+    assert yaw != 0.0 and vy == 0.0
 
 
 def test_button_a_is_an_emergency_stop():

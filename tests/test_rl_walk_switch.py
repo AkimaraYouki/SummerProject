@@ -16,10 +16,11 @@ SRC = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "hw" / "rl_walk.
 
 def _load():
     src = SRC.read_text(encoding="utf-8")
-    ns = {"math": math}
+    ns = {"math": math, "DT": 0.02}
     for pat, fl in ((r"^BACK_ENTER_VX = [^\n]*$", re.M), (r"^BACK_LEAVE_VX = [^\n]*$", re.M),
                     (r"^def _wrap\(.*?(?=^\S)", re.S | re.M),
                     (r"^def choose_back_policy\(.*?(?=^\S)", re.S | re.M),
+                    (r"^def yaw_sample_interval\(.*?(?=^\S)", re.S | re.M),
                     (r"^def leash_path_yaw\(.*?(?=^\S)", re.S | re.M)):
         m = re.search(pat, src, fl)
         assert m, f"rl_walk.py 에서 못 찾았다: {pat}"
@@ -30,6 +31,17 @@ def _load():
 NS = _load()
 choose = NS["choose_back_policy"]
 leash = NS["leash_path_yaw"]
+
+
+@pytest.mark.parametrize("previous,current,expected", [
+    (None, 1_000_000_000, 0.02),
+    (1_000_000_000, 1_031_100_000, 0.0311),
+    (1_000_000_000, 1_089_290_000, 0.08929),
+    (1_000_000_000, 2_000_000_000, 0.1),
+    (1_000_000_000, 999_000_000, 0.0),
+])
+def test_heading_uses_monotonic_sample_intervals(previous, current, expected):
+    assert NS["yaw_sample_interval"](previous, current) == pytest.approx(expected)
 
 
 def test_forward_and_zero_use_forward_policy():

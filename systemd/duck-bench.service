@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenDuck command link bench (no motor or sensor access)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/duck_ops/duck bench
+WorkingDirectory=%h/duck_ops
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

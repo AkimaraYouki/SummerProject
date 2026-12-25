@@ -1,0 +1,11 @@
+{
+  "robot_host": "10.126.36.221",
+  "desktop_ip": "10.126.36.160",
+  "command_port": 9999,
+  "controller_mac": "C0:D6:D5:D4:83:76",
+  "policy": "/home/parksuho/v92_eps001/policy.onnx",
+  "policy_back": "/home/parksuho/v90_eps001/policy.onnx",
+  "command_timeout_s": 0.3,
+  "send_hz": 50,
+  "policy_status": "normalization parity verified; physical trial pending charged battery"
+}

@@ -1,0 +1,7 @@
+{
+  "lpf_auto": false,
+  "lpf_alpha": 0.7,
+  "policy": "/home/parksuho/policies/v92_mu060_120_i4098/policy.onnx",
+  "back_policy": "/home/parksuho/policies/v90_mu060_120_i3797/policy.onnx",
+  "back_enabled": true
+}

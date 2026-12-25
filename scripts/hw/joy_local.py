@@ -67,17 +67,8 @@ VX_RANGE = (-0.15, 0.15)
 VY_RANGE = (-0.20, 0.20)
 WZ_RANGE = (-1.0, 1.0)
 
-# 축 배정. 2026-08-18 에 사용자 요청으로 좌우를 맞바꿨다.
-#
-#   전:  왼쪽 스틱 = 전후(1) + 게걸음(0),  오른쪽 스틱 좌우 = 회전(2)
-#   후:  왼쪽 스틱 = 전후(1) + **회전**(0), 오른쪽 스틱 좌우 = **게걸음**(2)
-#
-# 사용자: "오른쪽 조이스틱이 회전처럼 동작하고 왼쪽 조이스틱을 좌우로 했을 때
-# 회전이 안 된다. 둘이 기능 바꿔봐." 즉 차/전차식(왼손으로 방향, 오른손으로
-# 횡이동)을 원한 것이다.
-#
-# ODM_JOY_AXES 로 덮어쓸 수 있다: `ODM_JOY_AXES=1,0,2` 면 예전 배정.
-AX_VX, AX_VY, AX_WZ = 1, 2, 0
+# Xbox: 왼 스틱 전후·횡이동, 오른 스틱 회전. HID ABS 맵은 desktop_pad에서 판별.
+AX_VX, AX_VY, AX_WZ = 1, 0, 2
 _env = os.environ.get("ODM_JOY_AXES")
 if _env:
     AX_VX, AX_VY, AX_WZ = (int(x) for x in _env.split(","))
@@ -158,9 +149,13 @@ class JoystickCommand:
     """로컬 조이스틱에서 (vx, vy, yaw). `cmd_udp.CommandReceiver` 와 같은 인터페이스."""
 
     def __init__(self, dev: str = DEV, deadman: bool = True,
-                 buttons: dict[str, int] | None = None) -> None:
+                 buttons: dict[str, int] | None = None,
+                 axes: tuple[int, int, int] | None = None,
+                 deadman_axis: int | None = None) -> None:
         self.dev = dev
         self.deadman = deadman
+        self.axes = axes or (AX_VX, AX_VY, AX_WZ)
+        self.deadman_axis = AX_DEADMAN if deadman_axis is None else deadman_axis
         #: 이름 -> 버튼번호. 반대 방향 조회를 미리 만들어 둔다.
         self.n_axes, self.n_buttons = probe_counts(dev)
         self.buttons = dict(default_buttons(dev) if buttons is None else buttons)
@@ -247,6 +242,8 @@ class JoystickCommand:
                                 self._down.add(num)
                             else:
                                 self._down.discard(num)
+                            if init and val and self._by_num.get(num)=='estop':
+                                self.estopped=True
                             # **누르는 순간(엣지)만** 이벤트로 남긴다. 연결 직후
                             # 커널이 보내는 초기상태(init)는 사람이 누른 게
                             # 아니므로 세면 안 된다 — 켜자마자 로봇이 움직인다.
@@ -277,7 +274,7 @@ class JoystickCommand:
     def _recompute(self) -> None:
         with self._lock:
             a = self._axes
-            held = (not self.deadman) or (a.get(AX_DEADMAN, -32767) > DEADMAN_ON)
+            held = (not self.deadman) or (a.get(self.deadman_axis, -32767) > DEADMAN_ON)
             if held != self._held:
                 self._held = held
                 print(f"\n[joy] {'출발 (RT 당김)' if held else '정지 (RT 놓음)'}", flush=True)
@@ -285,9 +282,9 @@ class JoystickCommand:
                 self._cmd = (0.0, 0.0, 0.0)
                 return
             self._cmd = (
-                _scale(-a.get(AX_VX, 0), *VX_RANGE),   # 스틱 Y 는 위가 음수
-                _scale(-a.get(AX_VY, 0), *VY_RANGE),   # 왼쪽으로 밀면 +y (로봇 좌측)
-                _scale(-a.get(AX_WZ, 0), *WZ_RANGE),   # 왼쪽으로 밀면 +yaw (반시계)
+                _scale(-a.get(self.axes[0], 0), *VX_RANGE),
+                _scale(-a.get(self.axes[1], 0), *VY_RANGE),
+                _scale(-a.get(self.axes[2], 0), *WZ_RANGE),
             )
 
     # ── CommandReceiver 와 같은 공개 인터페이스 ───────────────────────
@@ -296,6 +293,20 @@ class JoystickCommand:
             if self.estopped or not self._connected:
                 return (0.0, 0.0, 0.0)
             return self._cmd
+
+    def snapshot(self):
+        """Raw diagnostics do not bypass the command/deadman gate."""
+        with self._lock:
+            a=dict(self._axes)
+            raw=[_scale(-a.get(ax,0),*limits) for ax,limits in zip(self.axes,(VX_RANGE,VY_RANGE,WZ_RANGE))]
+            return dict(raw_command=raw,rt=a.get(self.deadman_axis,-32767),
+                        buttons_down=sorted(self._down),buttons=self.buttons)
+
+    def reset_estop(self):
+        with self._lock:
+            if self.buttons.get('estop') in self._down:return False
+            self.estopped=False
+            return True
 
     def poll_pressed(self) -> list[str]:
         """마지막 호출 이후 **새로 눌린** 버튼 이름들. 가져가면 비워진다."""
@@ -328,6 +339,7 @@ class JoystickCommand:
 
     def close(self) -> None:
         self._stop = True
+        self._th.join(timeout=0.5)
 
 
 if __name__ == "__main__":

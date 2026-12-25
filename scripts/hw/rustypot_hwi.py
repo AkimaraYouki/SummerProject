@@ -253,11 +253,16 @@ class HWI:
         self.io.sync_write_operating_mode(IDS, [MODE_CURRENT_POSITION] * 14)
         self.io.sync_write_current_limit(IDS, [self.current_limit] * 14)
         self._apply_vel_limit()
-        self.io.sync_write_torque_enable(IDS, [1] * 14)
-
         # 게인은 반드시 모드 전환 **뒤** — 모드를 쓰면 펌웨어가 게인을 덮는다.
         self._apply_head_gains()
         self._apply_leg_gains()
+        # 모드 전환 후 현재 좌표를 그대로 목표에 미리 넣는다. 오래된 목표나
+        # 전원 인가 전 목표로 토크가 켜지는 순간 움직이지 않게 한다.
+        ticks = self.io.sync_read_present_position(IDS)
+        if len(ticks) != len(IDS):
+            raise RuntimeError('Cannot hold current pose before torque: incomplete position read')
+        self.io.sync_write_goal_position(IDS, ticks)
+        self.io.sync_write_torque_enable(IDS, [1] * 14)
 
     def _apply_vel_limit(self):
         """Velocity Limit(44) 을 vel_limit 으로 맞춘다. 토크가 꺼진 동안만 쓸 수 있다.
@@ -544,6 +549,7 @@ class HWI:
 
     def hold_here(self):
         """현재 위치를 목표로 덮어써 그 자리에 고정한다 (토크는 켠 채)."""
-        pos = self.get_present_positions()
-        self.set_position_vec(pos)
-        return pos
+        ticks=self.io.sync_read_present_position(IDS)
+        if len(ticks)!=len(IDS):raise RuntimeError('Incomplete hold position read')
+        self.io.sync_write_goal_position(IDS,ticks)
+        return [rad_of(n,p) for n,p in zip(NAMES,ticks)]

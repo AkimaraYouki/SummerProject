@@ -6,12 +6,23 @@ cannot tell from the video which one it is currently reacting to. For judging
 "does it walk forward", pin the command.
 """
 import argparse
+import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hw'))
+from ops_runtime import CommandTimeline, SessionLog, file_identity
 from isaaclab.app import AppLauncher
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--checkpoint", type=str, required=True)
+parser.add_argument("--checkpoint-back", help="후진 전용 v90 체크포인트. 뒤로 조종할 때 자동 전환")
 parser.add_argument("--task", type=str, required=True)
 parser.add_argument("--num_envs", type=int, default=1)
+parser.add_argument("--seed", type=int, help="시뮬레이션 난수 시드")
+parser.add_argument("--command-session", help="desktop/robot samples.jsonl command trace")
+parser.add_argument("--command-offset", type=float, default=0.0)
+parser.add_argument("--ops-log-root", help="record raw policy observations/actions for sim2real")
+parser.add_argument("--session-tag", default="")
+parser.add_argument('--urdf', help='원본 URDF 직접 가져오기. 메시·색·관절·질량을 이 파일에서 읽습니다.')
 # 기본 뷰어는 (7.5, 7.5, 7.5) 에서 원점을 본다. 이 로봇은 키가 14 cm 라 점으로만
 # 보이고, 녹화하면 빈 바닥만 찍힌다. --cam 은 로봇을 따라다니는 근접 시점이다.
 parser.add_argument("--cam", type=float, nargs=3, default=None,
@@ -25,6 +36,8 @@ parser.add_argument("--seconds", type=float, default=1e9,
 parser.add_argument("--cycle", action="store_true",
                     help="정지/전진/후진/좌/우/회전을 --hold 초씩 순환한다")
 parser.add_argument("--hold", type=float, default=8.0, help="--cycle에서 명령 하나를 유지할 초")
+parser.add_argument("--six-directions", action="store_true", help="전후·좌우·양방향 회전을 순서대로 재생")
+parser.add_argument("--lead-in", type=float, default=0.0, help="명령 순환 전 정지 자세 유지 시간 [초]")
 parser.add_argument("--overlay", action="store_true", help="path frame·레퍼런스 접지·명령·자기충돌을 3D로 겹쳐 그린다")
 parser.add_argument("--ghost", action="store_true",
                     help="레퍼런스 관절각을 입힌 로봇을 옆에 함께 띄운다 (meshcat 방식)")
@@ -68,6 +81,12 @@ parser.add_argument("--terrain", type=str, default="plane",
                          "학습은 전부 평지에서 했으므로 제로샷이다")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+if args_cli.six_directions:
+    args_cli.cycle = True
+if args_cli.lead_in < 0:
+    parser.error("--lead-in 은 0 이상이어야 합니다.")
+if args_cli.joystick:
+    args_cli.cycle = False
 # 녹화는 오프스크린 렌더가 필요하다. RecordVideo 가 rgb_array 를 요구하고,
 # 그건 카메라 확장이 켜져 있어야 동작한다 (헤드리스에서도 마찬가지).
 if args_cli.record:
@@ -102,6 +121,46 @@ import isaaclab.sim as sim_utils  # noqa: E402
 
 env_cfg = env_cfg_for(args_cli.task)
 env_cfg.scene.num_envs = args_cli.num_envs
+if args_cli.seed is not None:
+    env_cfg.seed = args_cli.seed
+
+if args_cli.urdf:
+    # Isaac internally converts URDF to USD; use the original URDF as the
+    # source and keep this conversion/cache within the existing play process.
+    # HUD, task, actuator model and camera continue to use the usual odm path.
+    from pathlib import Path
+    import importlib.util
+    import xml.etree.ElementTree as ET
+    from isaaclab.sim.converters import UrdfConverter, UrdfConverterCfg
+    from pxr import Usd
+    source = Path(args_cli.urdf).resolve()
+    if not source.is_file():
+        raise SystemExit(f'URDF가 없습니다: {source}')
+    tree = ET.parse(source).getroot()
+    supplied = {j.get('name') for j in tree.findall('joint') if j.get('type') != 'fixed'}
+    if supplied != set(ACTUATOR_JOINT_NAMES):
+        raise SystemExit('URDF 관절 이름이 정책의 14축과 다릅니다.')
+    converter = UrdfConverter(UrdfConverterCfg(
+        asset_path=str(source), usd_dir=str(source.parent/'usd'), usd_file_name='robot.usd',
+        fix_base=False, merge_fixed_joints=True,
+        joint_drive=UrdfConverterCfg.JointDriveCfg(
+            gains=UrdfConverterCfg.JointDriveCfg.PDGainsCfg(stiffness=37.65,damping=1.352),
+            target_type='position')))
+    # Some Isaac importer versions drop URDF material colors on STL. Restore
+    # those exact URDF colors to the converter's visual library, if needed.
+    color_script = Path(__file__).parent/'setup/inject_materials.py'
+    spec = importlib.util.spec_from_file_location('urdf_appearance', color_script)
+    color_module = importlib.util.module_from_spec(spec);spec.loader.exec_module(color_module)
+    colors = color_module.urdf_colors(source)
+    for layer in (source.parent/'usd/configuration').glob('*_base.usd'):
+        stage = Usd.Stage.Open(str(layer))
+        hit,missing = color_module.inject(stage,colors)
+        stage.GetRootLayer().Save()
+        print(f'[URDF] 시각 색 {hit}개 · 미대응 {len(missing)}개',flush=True)
+    env_cfg.robot.spawn.usd_path = converter.usd_path
+    env_cfg.robot.spawn.visual_material = None
+    mass = sum(float(m.get('value')) for m in tree.findall('.//mass'))
+    print(f'[URDF] 원본 직접 가져오기: {source} · CAD 질량 {mass:.6f} kg',flush=True)
 
 if args_cli.smooth is not None:
     if not 0.0 <= args_cli.smooth < 1.0:
@@ -145,9 +204,9 @@ print("[play] 외란(push_robot) 비활성화", flush=True)
 # 조이스틱으로 몰 때는 20초마다 원점으로 되돌아가면 조종이 끊긴다.
 # 시간 초과(time_out)만 사실상 없애고, 넘어짐/뒤집힘 종료는 그대로 둔다 —
 # 그것까지 끄면 쓰러진 채로 영영 누워 있게 된다.
-if args_cli.joystick:
+if args_cli.joystick or args_cli.six_directions:
     env_cfg.episode_length_s = 1.0e9
-    print("[play] 조이스틱 모드: 시간 초과 리셋 해제 (넘어지면 리셋은 유지)", flush=True)
+    print("[play] 연속 재생: 시간 초과 리셋 해제 (넘어지면 리셋은 유지)", flush=True)
 # ── 레퍼런스 고스트 ─────────────────────────────────────────────────────
 # 구/정육면체 마커로는 "레퍼런스가 어떤 자세를 원하는지"가 안 보인다.
 # reference_motion_generator의 meshcat 재생처럼, 레퍼런스 관절각을 그대로
@@ -199,6 +258,8 @@ CYCLE = [
     ("RIGHT",    0.00, -0.20, 0.0),
     ("TURN",  0.00,  0.00, 1.0),
 ]
+if args_cli.six_directions:
+    CYCLE = [*CYCLE[1:-1], ("CCW", 0.0, 0.0, 1.0), ("CW", 0.0, 0.0, -1.0)]
 
 env = gym.make(args_cli.task, cfg=env_cfg,
                render_mode="rgb_array" if args_cli.record else None)
@@ -207,7 +268,7 @@ env = gym.make(args_cli.task, cfg=env_cfg,
 # 통째로 잘린다. 2026-08-20 에 실제로 그랬다 — 50 초를 줬는데 녹화가 21 초에서
 # 끊겨 STOP/전진/후진 일부만 담겼다. 필요한 길이를 여기서 계산해 늘린다.
 if args_cli.cycle:
-    _need = len(CYCLE) * args_cli.hold
+    _need = args_cli.lead_in + len(CYCLE) * args_cli.hold
     if args_cli.seconds < _need:
         print(f"[play] --seconds {args_cli.seconds:.0f} 로는 {len(CYCLE)} 방향을 "
               f"다 담지 못한다 -> {_need:.0f} 초로 늘린다", flush=True)
@@ -216,12 +277,20 @@ if args_cli.cycle:
 if args_cli.record:
     import os as _os
     _os.makedirs(args_cli.record, exist_ok=True)
+    if args_cli.six_directions:
+        from isaacsim.core.utils.stage import get_current_stage
+        from pxr import UsdLux
+
+        light = UsdLux.DomeLight.Get(get_current_stage(), "/World/Light")
+        if light:
+            light.GetIntensityAttr().Set(800.0)
     # 한 번에 끊김 없이 전 구간을 담는다. step_trigger 를 0 스텝에만 걸고
     # video_length 를 넉넉히 줘서 --seconds 만큼 통째로 녹화한다.
-    _len = int(args_cli.seconds / (env_cfg.sim.dt * env_cfg.decimation)) + 10
+    _control_dt = env_cfg.sim.dt * env_cfg.decimation
+    _len = round(args_cli.seconds / _control_dt) + 10
     env = gym.wrappers.RecordVideo(
         env, video_folder=args_cli.record, step_trigger=lambda i: i == 0,
-        video_length=_len, disable_logger=True)
+        video_length=_len, fps=round(1 / _control_dt), disable_logger=True)
     print(f"[play] 녹화 -> {args_cli.record}  ({_len} 프레임)", flush=True)
 
 agent_cfg = runner_cfg_for(args_cli.task)
@@ -229,13 +298,24 @@ env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
 runner = build_runner(env, agent_cfg)
 load_checkpoint(runner, args_cli.checkpoint)
 policy = runner.get_inference_policy(device=env.unwrapped.device)
+back_policy = None
+using_back = False
+joystick_x_range = env_cfg.lin_vel_x_range
+if args_cli.checkpoint_back:
+    back_task = "Isaac-OpenDuckMini-Joystick-V90-v0"
+    back_cfg = env_cfg_for(back_task)
+    joystick_x_range = (back_cfg.lin_vel_x_range[0], joystick_x_range[1])
+    back_runner = build_runner(env, runner_cfg_for(back_task))
+    load_checkpoint(back_runner, args_cli.checkpoint_back)
+    back_policy = back_runner.get_inference_policy(device=env.unwrapped.device)
 u = env.unwrapped
 # 이 스크립트는 명령을 직접 고정한다. heading 명령이 그것을 덮어쓰지
 # 않도록 끈다 (2026-08-25, 이것 때문에 v78/v81 측정이 오염됐다).
 if hasattr(u, "pin_commands"):
     u.pin_commands()
 dt = u.step_dt
-print(f"[play] cmd pinned to ({args_cli.cmd_x:+.2f}, {args_cli.cmd_y:+.2f}, {args_cli.cmd_yaw:+.2f})", flush=True)
+if not args_cli.joystick:
+    print(f"[play] cmd pinned to ({args_cli.cmd_x:+.2f}, {args_cli.cmd_y:+.2f}, {args_cli.cmd_yaw:+.2f})", flush=True)
 
 # 순환 모드용 명령 목록. gait_compare.py의 조건과 같은 값이라 영상과 측정치를
 # 직접 대응시켜 볼 수 있다.
@@ -618,6 +698,7 @@ def _update_hud(tag, cx, cy, cw):
 # 명령 범위는 env_cfg에서 그대로 가져온다. 스틱을 끝까지 밀었을 때 학습에서 본
 # 상한에 정확히 닿아야 하고, 넘어가면 정책이 본 적 없는 명령이 된다.
 _pad = None
+_next_pad_probe = 0.0
 if args_cli.joystick:
     from open_duck_mini_isaaclab.joystick_input import (  # noqa: E402
         BUTTON_A as _BTN_A,
@@ -626,16 +707,26 @@ if args_cli.joystick:
         command_from_gamepad,
     )
 
-    try:
-        _pad = Gamepad(args_cli.joystick)
-        print(f"[play] 조이스틱: {args_cli.joystick}  "
-              f"왼쪽스틱: 세로=전후 가로=회전 · 오른쪽스틱 가로=게걸음 · A=비상정지",
-              flush=True)
-        print(f"[play] 명령 범위: vx {env_cfg.lin_vel_x_range}  "
-              f"vy {env_cfg.lin_vel_y_range}  yaw {env_cfg.ang_vel_yaw_range}", flush=True)
-    except GamepadUnavailable as exc:
-        print(f"[play] !! {exc}", flush=True)
-        print("[play] 조이스틱 없이 계속합니다.", flush=True)
+    print(f"[play] Xbox: 왼 스틱 전후·횡이동, 오른 스틱 회전, A 정지 · vx {joystick_x_range}", flush=True)
+
+
+def joystick_command():
+    global _pad, _next_pad_probe
+    now = time.monotonic()
+    if _pad is None and now >= _next_pad_probe:
+        _next_pad_probe = now + 1.0
+        try:
+            _pad = Gamepad(args_cli.joystick)
+            print(f"[play] Xbox 연결: {args_cli.joystick}", flush=True)
+        except GamepadUnavailable:
+            return (0.0, 0.0, 0.0)
+    if _pad is None:
+        return (0.0, 0.0, 0.0)
+    _pad.poll()
+    if not _pad.connected:
+        _pad = None
+        return (0.0, 0.0, 0.0)
+    return command_from_gamepad(_pad, joystick_x_range, env_cfg.lin_vel_y_range, env_cfg.ang_vel_yaw_range)
 
 # ── 실기로 명령 중계 (--cmd-udp) ────────────────────────────────────────────
 # 왜 UDP 인가: 명령은 **상태가 아니라 최신값**이다. 한 패킷을 놓쳐도 다음 것이
@@ -792,7 +883,7 @@ if args_cli.track_csv:
                       # 1 위인 추종을 아예 못 봤다 (2026-08-14 추가).
                       # 실기에는 오도메트리가 없어 이 열이 비므로, 읽는 쪽은
                       # 없을 때를 견뎌야 한다.
-                      + ["vel_x", "vel_y", "vel_z"])
+                      + ["vel_x", "vel_y", "vel_z", "terminated"])
     print(f"[play] 관절추종 로그: {args_cli.track_csv}")
 
 
@@ -809,10 +900,25 @@ def _track_row(t, cx, cy, cw):
                       + [f"{v:.6f}" for v in g] + [f"{v:.6f}" for v in w]
                       + [f"{int(bool(v))}" for v in c[:2]]
                       + [f"{v:.6f}" for v in
-                         u._robot.data.root_lin_vel_b[0].detach().cpu().tolist()])
+                         u._robot.data.root_lin_vel_b[0].detach().cpu().tolist()]
+                      + [int(u.reset_terminated[0])])
 
 
+if args_cli.record:
+    # Prime the render product before Gym captures the first physics step.
+    for _ in range(10):
+        u.render()
 obs = env.get_observations()
+_timeline = CommandTimeline(args_cli.command_session) if args_cli.command_session else None
+_ops_log = SessionLog(args_cli.ops_log_root, 'sim', {
+    'tag': args_cli.session_tag, 'checkpoint': file_identity(args_cli.checkpoint),
+    'urdf': file_identity(args_cli.urdf) if args_cli.urdf else None,
+    'urdf_cad_mass_kg': mass if args_cli.urdf else None,
+    'command_trace': args_cli.command_session, 'command_offset_s': args_cli.command_offset,
+    'task': args_cli.task, 'joint_order': list(ACTUATOR_JOINT_NAMES),
+    'units': 'SI; joint rad; obs is pre-step, position/velocity/goal are post-step',
+    'control_hz': 1 / dt,
+}) if args_cli.ops_log_root else None
 _rt_t0 = time.time()          # 실시간 배속 측정 기준
 # 종료는 **시뮬 스텝**으로 센다. 벽시계로 재면 --hold(시뮬 시간)와 단위가 달라
 # 진다: 이 루프는 dt 에서 남는 시간만 재우므로 렌더링이 무거우면 조용히
@@ -821,44 +927,66 @@ _rt_t0 = time.time()          # 실시간 배속 측정 기준
 max_steps = max(1, int(args_cli.seconds / dt))
 step = 0
 hold_steps = max(1, int(args_cli.hold / dt))
+lead_steps = round(args_cli.lead_in / dt)
 cur_idx = -1
 while simulation_app.is_running() and step < max_steps:
     t0 = time.time()
-    if _pad is not None:
-        # 조이스틱이 최우선. poll()은 밀린 이벤트만 훑고 즉시 돌아오므로
-        # 60Hz 루프를 붙잡지 않는다.
-        _pad.poll()
-        cx, cy, cw = command_from_gamepad(
-            _pad, env_cfg.lin_vel_x_range, env_cfg.lin_vel_y_range, env_cfg.ang_vel_yaw_range
-        )
+    if _timeline is not None:
+        cx, cy, cw = _timeline.at(step * dt + args_cli.command_offset)
+    elif args_cli.joystick:
+        cx, cy, cw = joystick_command()
     elif _listen_sock is not None:
         cx, cy, cw = _poll_listen()
     elif args_cli.cycle:
-        idx = (step // hold_steps) % len(CYCLE)
-        if idx != cur_idx:
-            cur_idx = idx
-            nm, cx, cy, cw = CYCLE[idx]
-            print(f"\n[play] ▶ {nm}  cmd=({cx:+.2f}, {cy:+.2f}, {cw:+.2f})", flush=True)
-        _, cx, cy, cw = CYCLE[idx]
+        if step < lead_steps:
+            cx = cy = cw = 0.0
+        else:
+            idx = ((step - lead_steps) // hold_steps) % len(CYCLE)
+            if idx != cur_idx:
+                cur_idx = idx
+                nm, cx, cy, cw = CYCLE[idx]
+                print(f"\n[play] ▶ {nm}  cmd=({cx:+.2f}, {cy:+.2f}, {cw:+.2f})", flush=True)
+            _, cx, cy, cw = CYCLE[idx]
     else:
         cx, cy, cw = args_cli.cmd_x, args_cli.cmd_y, args_cli.cmd_yaw
     u._command[:, 0] = cx
     u._command[:, 1] = cy
     u._command[:, 2] = cw
+    if back_policy is not None:
+        # Match the Jetson's switching thresholds to avoid chatter near vx=0.
+        select_back = cx < (-0.005 if using_back else -0.02)
+        if select_back != using_back:
+            print(f"[play] 정책 {'V90 후진' if select_back else 'V92 기본'} · vx={cx:+.3f}", flush=True)
+        using_back = select_back
     # 화면의 로봇에 넣는 것과 **같은 값**을 보낸다 (클램프 뒤). 조이스틱 A 는
     # 이 스크립트에서 이미 명령을 0 으로 만드는데, 실기에는 0 이 아니라 정지
     # 의사를 명시적으로 알려야 워치독과 구분된다.
     if _cmd_sock is not None:
         _send_cmd(cx, cy, cw, bool(_pad is not None and _pad.button(_BTN_A)))
     with torch.inference_mode():
-        obs, _, _, _ = env.step(policy(obs))
+        _raw_obs = obs['policy'][0].detach().cpu().tolist() if _ops_log else None
+        active_policy = back_policy if using_back else policy
+        _policy_action = active_policy(obs)
+        obs, _, _, _ = env.step(_policy_action)
+    if _ops_log:
+        _ops_log.record('control', step=step, t_s=step * dt, command=[cx, cy, cw],
+                        obs=_raw_obs, action=_policy_action[0].detach().cpu().tolist(),
+                        goal=u._motor_targets[0].detach().cpu().tolist(),
+                        position=u._robot.data.joint_pos[0, u._joint_ids].detach().cpu().tolist(),
+                        velocity=u._robot.data.joint_vel[0, u._joint_ids].detach().cpu().tolist(),
+                        gravity=u._robot.data.projected_gravity_b[0].detach().cpu().tolist())
     if _telem_sock is not None and step % 3 == 0:
         _send_telem(cx, cy, cw)
     _track_row(step * dt, cx, cy, cw)
     _draw_overlay()
     _update_ghost()
     # 조이스틱일 때 cur_idx 는 -1 이라 CYCLE[cur_idx] 를 쓰면 엉뚱하게 TURN 이 뜬다.
-    mode_tag = "JOY " if _pad is not None else (CYCLE[cur_idx][0] if args_cli.cycle else "고정")
+    if _pad is not None:
+        mode_tag = ("JOY V90" if using_back else "JOY V92") if back_policy is not None else "JOY"
+    elif args_cli.joystick:
+        mode_tag = "PAD 대기"
+    else:
+        mode_tag = (CYCLE[cur_idx][0] if cur_idx >= 0 else "STOP") if args_cli.cycle else "고정"
     if args_cli.hud:
         _update_hud(mode_tag, cx, cy, cw)
     step += 1
@@ -877,7 +1005,13 @@ while simulation_app.is_running() and step < max_steps:
         rt = f"  실시간 {_rtf:.2f}x" + ("  <<< 슬로모션" if _rtf < 0.9 else "")
         print(f"[play] {tag:4} vx={v[0]:+.3f} vy={v[1]:+.3f} yaw={w:+.3f}  (cmd {cx:+.2f},{cy:+.2f},{cw:+.2f}){extra}{rt}", flush=True)
     sleep = dt - (time.time() - t0)
-    if sleep > 0:
+    if sleep > 0 and not args_cli.record:
         time.sleep(sleep)
+if _track_f is not None:
+    _track_f.close()
+if _ops_log is not None:
+    _ops_log.close()
+if _pad is not None:
+    _pad.close()
 env.close()
 simulation_app.close()

@@ -40,6 +40,7 @@ joydev 이벤트 (리눅스 커널 `linux/joystick.h`):
 
 from __future__ import annotations
 
+import errno
 import os
 import struct
 
@@ -103,7 +104,7 @@ class Gamepad:
                 return  # 더 읽을 것이 없다 — 정상
             except OSError:
                 # 실행 중 케이블이 빠지면 여기로 온다. 죽지 말고 중립으로 둔다.
-                self.connected = False
+                self.close()
                 self._axes.clear()
                 self._buttons.clear()
                 return
@@ -167,8 +168,12 @@ class Gamepad:
 
     def close(self) -> None:
         if self.connected:
-            os.close(self._fd)
             self.connected = False
+            try:
+                os.close(self._fd)
+            except OSError as exc:
+                if exc.errno != errno.EBADF:
+                    raise
 
     def __enter__(self):
         return self
@@ -191,8 +196,8 @@ def command_from_gamepad(
     배치 (2026-07-30 사용자 요청으로 두 스틱의 수평축을 맞바꿨다):
 
         왼쪽 스틱  세로 = 전진/후진 (vx)
-        왼쪽 스틱  가로 = 제자리 회전 (yaw)
-        오른쪽 스틱 가로 = 게걸음 (vy)
+        왼쪽 스틱  가로 = 게걸음 (vy)
+        오른쪽 스틱 가로 = 제자리 회전 (yaw)
 
     방향 규약 — 로봇 기준 +x 앞, +y 왼쪽, yaw는 반시계 방향이 +.
     스틱은 위/왼쪽이 음수라서 부호를 뒤집는다. 그래야 "스틱을 미는 방향으로
@@ -202,8 +207,8 @@ def command_from_gamepad(
         return 0.0, 0.0, 0.0
 
     vx = -pad.axis(AXIS_LEFT_Y)
-    yaw = -pad.axis(AXIS_LEFT_X)
-    vy = -pad.axis(pad.axis_right_x)
+    vy = -pad.axis(AXIS_LEFT_X)
+    yaw = -pad.axis(pad.axis_right_x)
 
     return (
         _scale(vx, lin_vel_x_range),

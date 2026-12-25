@@ -156,6 +156,7 @@ _EXPR_TO_LAYOUT = {
     "contact": "contact",
     "imitation_phase": "imitation_phase",
     "self._path_error()": "path_error",
+    "self._path_obs()": "path_error",
     "projected_gravity_b": "gravity",
 }
 

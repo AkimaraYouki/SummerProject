@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenDuck ROS 2 status observer
+After=duck-desktop.service
+Wants=duck-desktop.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c '. /opt/ros/humble/setup.bash; exec /usr/bin/python3 "$HOME/SummerProject/scripts/duck" ros'
+Environment=PYTHONUNBUFFERED=1
+Environment=ROS_DOMAIN_ID=42
+Environment=ROS_LOCALHOST_ONLY=1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

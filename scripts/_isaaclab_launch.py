@@ -28,6 +28,9 @@ import sys
 import open_duck_mini_isaaclab.tasks  # noqa: F401 - side effect: gym.register()
 
 target = sys.argv.pop(1)
+if os.path.basename(target) == "train.py":
+    from training_monitor import ensure
+    ensure(open_browser=os.environ.get("ODM_TB_OPENED") != "1")
 sys.path.insert(0, os.path.dirname(os.path.abspath(target)))
 sys.argv[0] = target
 runpy.run_path(target, run_name="__main__")

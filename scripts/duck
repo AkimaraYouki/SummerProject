@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Light OpenDuck operations: status, desktop, bench, robot, ros, analyse, replay."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import fcntl
+import signal
+
+ROBOT_PID = Path(f'/tmp/duck-robot-{os.getuid()}.json')
+
+
+def hold_robot():
+    try:
+        saved = json.loads(ROBOT_PID.read_text())
+        proc = Path('/proc') / str(saved['pid'])
+        argv = (proc / 'cmdline').read_bytes().split(b'\0')
+        started = (proc / 'stat').read_text().rsplit(')', 1)[1].split()[19]
+        if (proc.stat().st_uid != os.getuid() or started != saved['start_ticks']
+                or not any(Path(a.decode()).name == 'rl_walk.py' for a in argv if a)):
+            raise ValueError('not the recorded robot process')
+        os.kill(saved['pid'], signal.SIGTERM)
+        print('Hold requested; controller will hold its current position.')
+    except (OSError, ValueError, KeyError):
+        print('No matching robot controller is running.')
+
+ROOT = Path(__file__).resolve().parent.parent
+HW = ROOT / 'scripts' / 'hw'
+# Deployed standalone Jetson directory also contains this entrypoint.
+if not HW.exists():
+    HW = Path(__file__).resolve().parent
+CONFIG = ROOT / 'config' / 'operations.json'
+if not CONFIG.exists():
+    CONFIG = HW / 'operations.json'
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('command', choices=['status', 'desktop', 'bench', 'robot', 'hold', 'ros', 'analyse', 'replay', 'gui', 'tb'])
+    args, rest = ap.parse_known_args()
+    cfg = json.loads(CONFIG.read_text())
+    py = sys.executable
+    if args.command == 'hold':
+        hold_robot();return
+    if args.command == 'gui':
+        os.execv(py, [py, str(ROOT / 'tools/duck_gui.py'), *rest])
+    if args.command == 'tb':
+        os.execv(py, [py, str(ROOT / 'scripts/training_monitor.py'), 'open'])
+    if args.command == 'status':
+        p = Path(f'/tmp/duck-desktop-status-{os.getuid()}.json')
+        if not p.exists():
+            print('Desktop relay is not running.');return
+        text=p.read_text()
+        if '--json' in rest:
+            print(text);return
+        import time
+        s=json.loads(text)
+        stale=time.monotonic_ns()-s['mono_ns']>1_000_000_000
+        print('RELAY_LOST' if stale else s['mode'])
+        print(f"Xbox: {'connected' if s['pad_connected'] else 'disconnected'} | Jetson link: {s['link_ok'] and not stale} | RTT: {s['rtt_ms']} ms")
+        print(f"Command vx/vy/wz: {s['command']} | Robot: {s.get('receiver',{}).get('status',{}).get('mode','unknown')}")
+        print(f"Session: {s['session']}")
+        return
+    target = {'desktop': 'desktop_pad.py', 'bench': 'link_bench.py',
+              'robot': 'rl_walk.py', 'ros': 'ops_ros.py',
+              'analyse': 'session_tools.py', 'replay': 'session_tools.py'}[args.command]
+    defaults = []
+    if args.command == 'desktop':
+        defaults = ['--host', cfg['robot_host'], '--port', str(cfg['command_port']),
+                    '--mac', cfg['controller_mac'], '--hz', str(cfg['send_hz'])]
+    elif args.command == 'bench':
+        defaults = ['--port', str(cfg['command_port']), '--peer', cfg['desktop_ip']]
+    elif args.command == 'robot':
+        if any(x in rest for x in ('--joy', '--vx', '--vy', '--wz')):
+            ap.error('robot uses only desktop v2 commands; use rl_walk directly for other modes')
+        if '--dry-run' not in rest:
+            robot_lock = open(f'/tmp/duck-robot-{os.getuid()}.lock', 'w')
+            try:
+                fcntl.flock(robot_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit('Robot controller is already running.')
+            os.set_inheritable(robot_lock.fileno(), True)
+            ROBOT_PID.write_text(json.dumps({'pid': os.getpid(), 'start_ticks':
+                                 Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19]}))
+        # The link-only monitor must release the command port first. Never stop
+        # other controllers here, and never arm motors from a remote desktop key.
+        r = subprocess.run(['systemctl', '--user', 'is-active', '--quiet', 'duck-bench.service'])
+        if r.returncode == 0 and '--dry-run' not in rest:
+            subprocess.run(['systemctl', '--user', 'stop', 'duck-bench.service'], check=True)
+        no_back = '--no-back-policy' in rest
+        no_path = '--no-path-imu' in rest
+        rest = [x for x in rest if x not in ('--no-back-policy', '--no-path-imu')]
+        defaults = ([] if '--onnx' in rest else ['--onnx', cfg['policy']])
+        if not no_back and '--onnx-back' not in rest:
+            defaults += ['--onnx-back', cfg['policy_back']]
+        if not no_path and '--path-imu' not in rest:
+            defaults += ['--path-imu']
+        defaults += ['--path-yaw-clip', '0' if no_path else '0.5', '--command-protocol', 'v2',
+                    '--command-peer', cfg['desktop_ip'], '--cmd-udp-port', str(cfg['command_port']),
+                    '--command-timeout', str(cfg['command_timeout_s'])]
+    elif args.command in ('analyse', 'replay'):
+        defaults = [args.command]
+    path = HW / target
+    if args.command == 'robot' and not path.exists():
+        path = Path.home() / 'rl_walk.py'
+    os.execv(py, [py, str(path), *defaults, *rest])
+
+
+if __name__ == '__main__':
+    main()

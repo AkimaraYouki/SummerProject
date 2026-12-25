@@ -41,18 +41,20 @@ ACTIVATIONS = {"elu": nn.ELU, "relu": nn.ReLU, "tanh": nn.Tanh}
 class Policy(nn.Module):
     """정규화 + MLP. rsl-rl 의 actor 를 추론 경로만 남겨 재구성한 것."""
 
-    def __init__(self, mean, std, layers):
+    def __init__(self, mean, std, layers, normalization_eps=1e-2):
         super().__init__()
         self.register_buffer("mean", mean)
-        # std 가 0 인 차원(한 번도 안 변한 관측)에서 0 나누기가 나지 않게 막는다.
-        self.register_buffer("std", torch.clamp(std, min=1e-6))
+        # Match rsl-rl EmpiricalNormalization, including its additive epsilon.
+        # Clamping std alone changed deployed actions (2026-11-28 replay).
+        self.register_buffer("std", std)
+        self.normalization_eps = normalization_eps
         self.mlp = nn.Sequential(*layers)
 
     def forward(self, obs):
-        return self.mlp((obs - self.mean) / self.std)
+        return self.mlp((obs - self.mean) / (self.std + self.normalization_eps))
 
 
-def build(ckpt_path: str, activation: str):
+def build(ckpt_path: str, activation: str, normalization_eps=1e-2):
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     if "actor_state_dict" not in ck:
         raise SystemExit(f"actor_state_dict 가 없다. 최상위 키: {list(ck.keys())}")
@@ -86,7 +88,7 @@ def build(ckpt_path: str, activation: str):
     if mean.shape[1] != obs_dim:
         raise SystemExit(f"정규화 차원 {mean.shape[1]} != 관측 차원 {obs_dim}")
 
-    return Policy(mean, std, layers).eval(), obs_dim, act_dim, int(ck.get("iter", -1)), normalized, dims
+    return Policy(mean, std, layers, normalization_eps if normalized else 0.0).eval(), obs_dim, act_dim, int(ck.get("iter", -1)), normalized, dims
 
 
 def obs_layout(obs_dim: int):
@@ -209,6 +211,8 @@ def main():
     ap.add_argument("--out", help="출력 .onnx 경로 (기본: <런>/exported/policy.onnx)")
     ap.add_argument("--activation", default="elu", choices=sorted(ACTIVATIONS))
     ap.add_argument("--opset", type=int, default=17)
+    ap.add_argument("--normalization-eps", type=float, default=1e-2,
+                    help="rsl-rl EmpiricalNormalization epsilon; current training default 0.01")
     args = ap.parse_args()
 
     ck = args.checkpoint
@@ -226,7 +230,7 @@ def main():
         ck = cks[-1]
     print(f"체크포인트: {ck}")
 
-    policy, obs_dim, act_dim, it, normalized, dims = build(ck, args.activation)
+    policy, obs_dim, act_dim, it, normalized, dims = build(ck, args.activation, args.normalization_eps)
     print(f"  iter {it} · 관측 {obs_dim} -> " + " -> ".join(str(d[1]) for d in dims)
           + f" · 정규화 {'포함' if normalized else '없음(체크포인트에 없음)'}")
 
@@ -246,6 +250,7 @@ def main():
     json.dump({"checkpoint": os.path.abspath(ck), "iter": it,
                "obs_dim": obs_dim, "action_dim": act_dim,
                "normalization_baked_in": normalized,
+               "normalization_eps": policy.normalization_eps,
                "note": "ONNX 입력은 정규화 전 원시 관측이다. 아래 순서대로 채울 것.",
                "layout": obs_layout(obs_dim)},
               open(side, "w"), ensure_ascii=False, indent=2)
@@ -274,6 +279,7 @@ def main():
     if a_still is None:
         a_still = a_move
     json.dump({"run": os.path.basename(run_dir),
+               "normalization_eps": policy.normalization_eps,
                "iter": it,
                "action_lowpass_alpha": a_move,
                "action_lowpass_alpha_standstill": a_still,
@@ -304,15 +310,26 @@ def main():
         # 되고, 절대오차만 보면 멀쩡한 그래프도 틀린 것처럼 보인다 (실제로 처음에
         # 그렇게 보였다 — 상대오차는 4.6e-07 이었다).
         m = policy.mean.numpy()
-        s = policy.std.numpy()
+        s = (policy.std + policy.normalization_eps).numpy()
         x = (m + s * rng.standard_normal((64, obs_dim))).astype(np.float32)
+        # Independent reference: use the installed training normalizer rather
+        # than validating the reimplemented exporter against itself.
+        from rsl_rl.modules import EmpiricalNormalization
+        norm = EmpiricalNormalization(obs_dim, eps=args.normalization_eps).eval()
+        if normalized:
+            original = torch.load(ck, map_location="cpu", weights_only=False)["actor_state_dict"]
+            norm.load_state_dict({k.removeprefix("obs_normalizer."): v
+                                  for k, v in original.items() if k.startswith("obs_normalizer.")})
         with torch.no_grad():
-            ref = policy(torch.from_numpy(x)).numpy()
+            raw = torch.from_numpy(x)
+            ref = policy.mlp(norm(raw) if normalized else raw).numpy()
         got = sess.run(None, {"obs": x})[0]
         err = float(np.abs(ref - got).max())
         rel = err / max(float(np.abs(ref).max()), 1e-9)
         ok = rel < 1e-5
         print(f"  검증: torch vs onnxruntime 최대 절대차 {err:.3e} (상대 {rel:.3e})  {'OK' if ok else '!! 불일치'}")
+        if not ok:
+            raise SystemExit("Export does not match the training normalizer")
         n_const = int((s.reshape(-1) <= 1.0000001e-6).sum())
         if n_const:
             print(f"  참고: 학습 내내 상수였던 관측 차원이 {n_const} 개 있다 (std=0 -> 1e-6 로 클램프).")
