@@ -7,6 +7,8 @@ outputs/
 logs/
 checkpoints/
 *.onnx
+# 배포용으로 고른 정책은 올린다 (policies/README.md)
+!policies/**/*.onnx
 
 __pycache__/
 *.pyc

@@ -1,0 +1,89 @@
+{
+  "checkpoint": "2026-08-21_03-36-14_imitation_v75/model_11100.pt",
+  "iter": 11100,
+  "obs_dim": 107,
+  "action_dim": 14,
+  "normalization_baked_in": true,
+  "normalization_eps": 0.01,
+  "note": "ONNX 입력은 정규화 전 원시 관측이다. 아래 순서대로 채울 것.",
+  "layout": [
+    {
+      "name": "gyro",
+      "start": 0,
+      "size": 3,
+      "desc": "IMU 각속도 (trunk 프레임 x,y,z rad/s)"
+    },
+    {
+      "name": "accel",
+      "start": 3,
+      "size": 3,
+      "desc": "IMU 가속도 (비력, 중력 포함. trunk 프레임 m/s^2)"
+    },
+    {
+      "name": "command",
+      "start": 6,
+      "size": 7,
+      "desc": "lin_x, lin_y, ang_yaw, neck_pitch, head_pitch, head_yaw, head_roll"
+    },
+    {
+      "name": "joint_pos_rel",
+      "start": 13,
+      "size": 14,
+      "desc": "관절각 - default_joint_pos (rad, ACTUATOR_JOINT_NAMES 순)"
+    },
+    {
+      "name": "joint_vel_scaled",
+      "start": 27,
+      "size": 14,
+      "desc": "관절속도 * dof_vel_scale(0.05)"
+    },
+    {
+      "name": "last_act",
+      "start": 41,
+      "size": 14,
+      "desc": "직전 액션"
+    },
+    {
+      "name": "last_last_act",
+      "start": 55,
+      "size": 14,
+      "desc": "2 스텝 전 액션"
+    },
+    {
+      "name": "last_last_last_act",
+      "start": 69,
+      "size": 14,
+      "desc": "3 스텝 전 액션"
+    },
+    {
+      "name": "motor_targets",
+      "start": 83,
+      "size": 14,
+      "desc": "직전에 실제로 보낸 목표각 (rad)"
+    },
+    {
+      "name": "foot_contact",
+      "start": 97,
+      "size": 2,
+      "desc": "좌/우 발 접지 (0/1)"
+    },
+    {
+      "name": "imitation_phase",
+      "start": 99,
+      "size": 2,
+      "desc": "cos(phase), sin(phase) — 정지 위상고정 태스크는 정지 시 0 으로 묶임"
+    },
+    {
+      "name": "path_error",
+      "start": 101,
+      "size": 3,
+      "desc": "use_path_frame=True 일 때만"
+    },
+    {
+      "name": "projected_gravity",
+      "start": 104,
+      "size": 3,
+      "desc": "직립이면 (0,0,-1). imu_map.projected_gravity() 로 계산"
+    }
+  ]
+}
